@@ -94,7 +94,7 @@ For substantial work, include:
 
 Before release:
 1. Review the available BRAINCORE AI catalog for duplicates.
-2. Apply [BRAINCORE AI Standard](./CENTRAL-AI-HUB-STANDARD.md).
+2. Apply [BRAINCORE AI Standard](./BRAINCORE-AI-STANDARD.md).
 3. Complete README.md and CHANGELOG.md.
 4. Perform static review and at least three functional scenarios.
 5. Update the root catalog.

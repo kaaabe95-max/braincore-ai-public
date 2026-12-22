@@ -1,7 +1,7 @@
 # BRAINCORE AI — Standard pro tvorbu a správu Skills
 
 - **Dokument:** CHS-001
-- **Verze standardu:** 1.3.0
+- **Verze standardu:** 1.4.0
 - **Stav:** Aktivní
 - **Platnost:** Všechny nové a aktualizované Skills v tomto repozitáři
 
@@ -74,6 +74,10 @@ Pravidla:
 - Další metadata přidávej jen tehdy, když mají doložený význam pro cílovou platformu. Nevymýšlej proprietární pole jako údajně univerzální standard.
 
 Adresář se musí shodovat s hodnotou `name`.
+
+### Výjimka pro upstream podpůrné utility
+
+Podpůrná utilita převzatá beze změn z důvěryhodného hostitelského ekosystému nemusí obsahovat `metadata.version`, pokud zdrojová dovednost žádnou verzi nedefinuje. Zachovej kanonický soubor `SKILL.md` a nevymýšlej sémantickou verzi. Zdroj, datum integrace a lokální doplnění eviduj v `README.md`, `CHANGELOG.md` a registru specialistů. Takové balíčky výslovně klasifikuj jako podpůrné utility, nikoli jako odborné Skills vytvořené BRAINCORE AI. Výjimka je úzká a nesmí sloužit k obcházení verzování vlastních Skills BRAINCORE AI.
 
 ## 5. Povinný obsah SKILL.md
 

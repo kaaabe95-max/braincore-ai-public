@@ -1,0 +1,41 @@
+{
+  "version": "0.3.12",
+  "generated_at": "2026-12-22",
+  "method": "scripts/build_plugin_package.py",
+  "verification": "scripts/verify_plugin_package.py",
+  "packages": [
+    {
+      "target": "agent",
+      "file": "braincore-ai-agent-plugin-0.3.12.zip",
+      "bytes": 164293,
+      "files": 79,
+      "manifest": "plugin.json",
+      "sha256": "d393743f2b2131cfa9ebdba4dcfa38e1c27026777e82fe093833466c6ab3f6d8",
+      "custom_validation": "PASS",
+      "fresh_extraction": "PASS"
+    },
+    {
+      "target": "codex",
+      "file": "braincore-ai-codex-plugin-0.3.12.zip",
+      "bytes": 164328,
+      "files": 79,
+      "manifest": ".codex-plugin/plugin.json",
+      "sha256": "0393c56403e847d60393f58b26ca0f1313221857850859604dfa9f58c2e011ad",
+      "custom_validation": "PASS",
+      "fresh_extraction": "PASS"
+    }
+  ],
+  "official_autopilot_review": {
+    "evaluation_cases": "7/7 PASS",
+    "package_review": "BLOCKED",
+    "reason": "The bundled validator uses POSIX directory-file-descriptor enumeration, which is not supported by the Windows Python runtime. Do not bypass this safety check; rerun the official review on a compatible Linux host."
+  },
+  "directory_listing": {
+    "status": "listing_ready",
+    "missing": [],
+    "warnings": [
+      "Publisher/developer identity must be confirmed against the verified directory publisher account."
+    ]
+  },
+  "target_host_tests": "NOT RUN"
+}

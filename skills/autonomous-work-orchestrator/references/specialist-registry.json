@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_version": "1.3.0",
+  "registry_version": "1.4.0",
   "purpose": "First-party specialist discovery metadata for BRAINCORE AI Core. The registry describes packaged Skills; it does not grant tools, permissions, credentials, or service access.",
   "selection_policy": {
     "match_task_intent": true,
@@ -12,13 +12,15 @@
     "if_required_capability_missing": "Continue independent work, disclose the missing capability, and offer a setup path or a safe fallback.",
     "if_no_specialist_matches": "Use the general orchestrator only for coordination; do not invent domain expertise.",
     "independent_verification_for_material_deliverables": true,
-    "avoid_auto_selecting_for_simple_tasks": true
+    "avoid_auto_selecting_for_simple_tasks": true,
+    "support_utilities_are_not_workers": true,
+    "use_support_utilities_only_when_host_capability_is_available": true
   },
   "specialists": [
     {
       "id": "autonomous-work-orchestrator",
       "name": "Autonomous Work Orchestrator",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "package": "../SKILL.md",
       "role": "Coordinates substantial multi-step work, dependencies, available specialists, tools, approvals, and verified delivery.",
       "triggers": [
@@ -73,7 +75,7 @@
     {
       "id": "skill-architect",
       "name": "Skill Architect",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "package": "../../skill-architect/SKILL.md",
       "role": "Designs, validates, versions, documents, and maintains reusable AI Skills.",
       "triggers": [
@@ -172,7 +174,7 @@
     {
       "id": "plugin-engineering-assurance",
       "name": "Plugin Engineering and Assurance",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package": "../../plugin-engineering-assurance/SKILL.md",
       "role": "Designs, audits, validates, secures, evaluates, packages, and prepares AI agent plugins for release while preserving the Orchestrator's authority and existing specialist boundaries.",
       "triggers": [
@@ -201,6 +203,49 @@
       "fallback": "If plugin-specific runtime or host testing is unavailable, perform read-only package analysis and static checks where possible; mark runtime compatibility NOT VERIFIED.",
       "routing_role": "worker-specialist",
       "dispatchable": true
+    }
+  ],
+  "support_skills": [
+    {
+      "id": "host-workspace-operator",
+      "name": "Host Workspace Operator",
+      "version": null,
+      "package": "../../host-workspace-operator/SKILL.md",
+      "role": "Uses only host-provided workspace capabilities for authorized read, search, edit, and repository operations.",
+      "triggers": [
+        "inspect or search repository files",
+        "apply a focused file patch",
+        "run authorized repository checks"
+      ],
+      "tool_families": [
+        "host read/list/search/grep",
+        "host patch/write",
+        "authorized shell",
+        "host-native Python"
+      ],
+      "tool_policy": "Discover the actual host capabilities and permissions; this Skill does not grant filesystem access.",
+      "routing_role": "support-utility",
+      "dispatchable": false,
+      "source": "ChatGPT Plugin Autopilot baseline; canonical English SKILL.md retained verbatim"
+    },
+    {
+      "id": "sandbox-python-executor",
+      "name": "Sandbox Python Executor",
+      "version": null,
+      "package": "../../sandbox-python-executor/SKILL.md",
+      "role": "Executes deterministic local Python checks and file processing when host-native Python is available.",
+      "triggers": [
+        "deterministic file or manifest processing",
+        "archive inspection or hashing",
+        "reproducible calculations and repository validation"
+      ],
+      "tool_families": [
+        "host-native Python"
+      ],
+      "tool_policy": "Use only the Python runtime actually exposed by the host; no remote runtime or network access is implied.",
+      "routing_role": "support-utility",
+      "dispatchable": false,
+      "source": "ChatGPT Plugin Autopilot baseline; canonical English SKILL.md retained verbatim"
     }
   ]
 }

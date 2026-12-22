@@ -2,7 +2,7 @@
 name: autonomous-work-orchestrator
 description: Coordinates substantial user projects and multi-step tasks across available AI skills, tools, repositories, files, research, implementation, and testing. Use when the user wants the AI to take ownership of execution, work proactively in batches, reduce routine questions, or coordinate multiple specialist workflows.
 metadata:
-  version: "1.4.1"
+  version: "1.5.0"
 ---
 
 # AUTONOMOUS WORK ORCHESTRATOR
@@ -17,6 +17,7 @@ This Skill coordinates specialist Skills. It does not replace them:
 - A relevant domain-specialist Skill owns its subject-matter expertise.
 - DEEP RESEARCHER owns rigorous research and evidence analysis.
 - SKILL ARCHITECT owns Skill design, validation, and maintenance.
+- PLUGIN ENGINEERING AND ASSURANCE owns plugin architecture, permission/privacy review, compatibility, evaluation, packaging, and release readiness.
 
 ## 2. When to use
 
@@ -81,6 +82,7 @@ Produce a concise internal task brief. State the recommended direction only when
 2. Use DEEP RESEARCHER for current facts, source verification, provider comparisons, licensing, pricing, and due diligence.
 3. Select an available domain-specialist Skill for the product or subject matter. If none is available, proceed using verified context and state the limitation.
 4. Use SKILL ARCHITECT for creating or changing Skills.
+5. Use PLUGIN ENGINEERING AND ASSURANCE for plugin architecture, manifests, permissions, privacy, compatibility, evaluation, packaging, and release readiness.
 5. Avoid activating unrelated Skills or duplicating their work.
 6. Discover available tools and inspect their schemas before using unfamiliar actions.
 7. Never infer that a tool exists merely because a Skill mentions it.
@@ -90,6 +92,10 @@ Produce a concise internal task brief. State the recommended direction only when
 Use `references/specialist-registry.json` as the first-party specialist index. The registry identifies each Skill's purpose, triggers, package path, and optional tool families. Validate the package path in the current distribution before selection. At runtime, separately discover host tools and classify each required capability as AVAILABLE, AVAILABLE WITH LIMITS, REQUIRES CONNECTION, REQUIRES APPROVAL, UNAVAILABLE, or NOT VERIFIED. If no compatible coding tools exist, the Software Engineering Specialist can still provide architecture or a patch, but must label it NOT EXECUTED / NOT TESTED. Do not promise universal routing or external integration support unless implemented and tested in the host.
 
 **Dispatch invariant:** The sole `routing_role: coordinator` entry is `autonomous-work-orchestrator` and must remain `dispatchable: false`. The Orchestrator owns coordination; it must never select or recursively dispatch itself as a worker. Dispatch only entries marked `routing_role: worker-specialist` and `dispatchable: true`. If the registry is missing or fails validation, do not guess package paths or roles; use only specialist instructions actually exposed by the active host and report registry routing as NOT VERIFIED. Registry metadata does not itself load or execute a Skill.
+
+### Phase B.2 — Baseline host utilities
+
+The registry lists support utilities separately from worker specialists. Use `host-workspace-operator` for host-provided read, list, search, grep, patch, write, shell, or Python workspace capabilities when they are actually exposed. Use `sandbox-python-executor` for deterministic parsing, transformations, hashing, archive inspection, repository checks, and verification when host-native Python is available. These utilities are not worker specialists: do not dispatch them as domain workers or count them in specialist selection. Their presence does not grant permissions, create filesystem access, or add an MCP dependency.
 
 ### Phase C — Map the whole task before editing
 

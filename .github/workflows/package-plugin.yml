@@ -1,6 +1,8 @@
-name: Build BRAINCORE AI plugin ZIP
+name: Validate and package BRAINCORE AI
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -8,41 +10,55 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: braincore-package-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   package:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate manifests and Skill headers
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          agent = json.loads(Path("plugin.json").read_text(encoding="utf-8"))
-          codex = json.loads(Path(".codex-plugin/plugin.json").read_text(encoding="utf-8"))
-          assert agent["name"] == codex["name"] == "braincore-ai"
-          assert agent["version"] == codex["version"] == "0.3.12"
-          interface = agent["extensions"]["com.openai"]["interface"]
-          assert len(interface["displayName"]) <= 30
-          assert len(interface["shortDescription"]) <= 30
-          assert len(interface["longDescription"]) <= 4000
-          assert Path("assets/icon.svg").is_file()
-          for skill in sorted(Path("skills").glob("*/SKILL.md")):
-              text = skill.read_text(encoding="utf-8")
-              assert text.startswith("---") and "\n---" in text, f"Missing YAML frontmatter: {skill}"
-              header = text.split("---", 2)[1]
-              assert "name:" in header and "description:" in header, f"Missing name/description: {skill}"
-          print("Manifest and six primary Skill checks passed.")
-          PY
-      - name: Create plugin package ZIP
-        run: |
-          zip -r braincore-ai-0.3.12.zip plugin.json .codex-plugin skills assets/icon.svg README.md
-          unzip -l braincore-ai-0.3.12.zip
-      - name: Upload package artifact
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile package tooling
+        run: python -m compileall -q scripts
+
+      - name: Validate Agent Plugin source
+        run: python scripts/validate_public_package.py --target agent
+
+      - name: Build Agent Plugin archive
+        run: python scripts/build_plugin_package.py --target agent --output dist/braincore-ai-agent-plugin-0.3.12.zip
+
+      - name: Verify Agent Plugin archive
+        run: python scripts/verify_plugin_package.py --target agent --archive dist/braincore-ai-agent-plugin-0.3.12.zip
+
+      - name: Validate Codex Plugin source
+        run: python scripts/validate_public_package.py --target codex
+
+      - name: Build Codex Plugin archive
+        run: python scripts/build_plugin_package.py --target codex --output dist/braincore-ai-codex-plugin-0.3.12.zip
+
+      - name: Verify Codex Plugin archive
+        run: python scripts/verify_plugin_package.py --target codex --archive dist/braincore-ai-codex-plugin-0.3.12.zip
+
+      - name: Upload Agent Plugin artifact
         uses: actions/upload-artifact@v4
         with:
-          name: braincore-ai-0.3.12
-          path: braincore-ai-0.3.12.zip
+          name: braincore-ai-agent-plugin-0.3.12
+          path: dist/braincore-ai-agent-plugin-0.3.12.zip
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 14
+
+      - name: Upload Codex Plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: braincore-ai-codex-plugin-0.3.12
+          path: dist/braincore-ai-codex-plugin-0.3.12.zip
+          if-no-files-found: error
+          retention-days: 14

@@ -1,7 +1,7 @@
 # BRAINCORE AI — Skill Design and Maintenance Standard
 
 - **Document:** CHS-001
-- **Standard version:** 1.3.0
+- **Standard version:** 1.4.0
 - **Status:** Active
 - **Applies to:** all new and updated Skills in BRAINCORE AI
 
@@ -59,6 +59,10 @@ Rules:
 - Add other metadata only when its meaning for the target platform is documented. Do not invent proprietary fields and present them as universal standards.
 
 The directory name must match `name`.
+
+### Upstream baseline utility exception
+
+A support utility copied verbatim from an authoritative host ecosystem may omit `metadata.version` when its upstream source does not define one. Preserve the canonical `SKILL.md`; do not invent a semantic version. Record the source, integration date, and local additions in `README.md`, `CHANGELOG.md`, and the specialist registry. Keep such packages explicitly classified as support utilities, not BRAINCORE-authored specialist Skills. This exception is narrow and must not be used to avoid versioning BRAINCORE-authored Skills.
 
 ## 5. Required SKILL.md content
 

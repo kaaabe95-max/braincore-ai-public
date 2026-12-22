@@ -1,41 +1,45 @@
-# Changelog
+# Historie změn
+
+## [1.3.1] - 2026-12-22
+
+### Změněno
+- Přejmenována cesta přiloženého standardu na BRAINCORE-AI-STANDARD.md a sjednotit dokumentaci se současnou identitou produktu.
+- Doplněna úzká a zdokumentovaná výjimka pro upstream podpůrné utility bez verzovacího pole; vlastní Skills BRAINCORE AI nadále vyžadují verzování.
+- Upřesněna evidence původu a verzování základních podpůrných balíčků.
 
 ## [1.3.0] - 2026-12-20
 
-### Změny
-- Česká verze a referenční dokumenty byly zachovány jako lokalizovaná varianta vedle nového anglického primárního vydání.
-- Verze českých souborů je synchronizována s vydáním 1.3.0.
-
+### Změněno
+- Přidána anglická primární verze pro mezinárodní balíček BRAINCORE AI.
+- Zachovány české zdrojové a referenční dokumenty ve složce `translations/cs/`.
+- Upřesněna omezení katalogu, přístupů a kompatibility při samostatném použití.
 
 ## [1.2.0] - 2026-12-20
 
-### Added
-- Bundled the BRAINCORE AI Standard, quality checklist, Skill template, and functional scenarios so the Skill package is self-contained.
+### Přidáno
+- Přiložen standard BRAINCORE AI, kontrolní seznam kvality, šablona Skillu a funkční scénáře, aby byl balíček samostatný.
 
-### Changed
-- Clarified fallback behavior when a current catalog or newer standard is unavailable.
-- Removed repository-internal links and development-only references from customer-facing package documentation.
+### Změněno
+- Upřesněn náhradní postup při nedostupném aktuálním katalogu nebo novějším standardu.
+- Odstraněny interní odkazy repozitáře a vývojové poznámky z dokumentace určené uživatelům.
 
-## [1.1.0] — 2026-12-19
+## [1.1.0] - 2026-12-19
 
-### Added
-- Proactive kickoff and complete package mapping before editing individual Skill files.
-- Review-ready baseline package workflow with clear distinction between repository validation and target-platform testing.
+### Přidáno
+- Proaktivní úvodní sladění a kompletní mapování balíčku před úpravami jednotlivých souborů.
+- Základní postup přípravy balíčku k review s jasným rozlišením mezi validací repozitáře a testováním v cílové platformě.
 
+## [1.0.0] - 2026-12-18
 
-All notable changes to this Skill are documented here.
+### Přidáno
+- První verze návrhu a životního cyklu Skillu.
+- Kontrola duplicit v katalogu a rozhodnutí NEW / EXTEND / NO NEW SKILL.
+- Tvorba balíčku podle standardu a kontrola kvality.
+- Návrh funkčních scénářů a pravdivé označování stavu testů.
+- Verzování, release report a bezpečné předávání změn.
 
-## [1.0.0] — 2026-12-18
-
-### Added
-- Initial Skill design and lifecycle workflow.
-- Catalog duplicate analysis and NEW / EXTEND / NO NEW SKILL decision.
-- Standard-aligned package creation and quality checks.
-- Functional scenario planning and truthful test-status reporting.
-- Versioning, release reporting and safe repository handoff rules.
-
-### Verification
-- Initial Skill package added to the BRAINCORE AI catalog.
-- Automated repository structure and metadata validation: PASS.
-- Functional scenarios: NOT TESTED in a target platform (scenario specifications remain unchanged).
-- Target-platform compatibility: NOT VERIFIED.
+### Ověření
+- První balíček Skillu přidán do katalogu BRAINCORE AI.
+- Automatická kontrola struktury a metadat repozitáře: PASS.
+- Funkční scénáře: NOT TESTED v cílové platformě.
+- Kompatibilita cílové platformy: NOT VERIFIED.

@@ -1,64 +1,76 @@
-# BRAINCORE AI public release readiness
+# BRAINCORE AI 0.3.12 — Release Checklist
 
-**Current state: BLOCKED / PREPARATION ONLY**  
-**Private source release to preserve:** 0.3.11  
-**Public repository:** https://github.com/kaaabe95-max/braincore-ai-public
+**Status:** PREPARATION ONLY · NOT SUBMITTED · NOT PUBLISHED
+**Target pricing:** Free, pending final portal configuration
+**Private version:** preserved separately; this public preparation branch does not modify it.
 
-## Preservation
-- [x] Confirm the original plugin identity and current release.
-- [x] Confirm the original plugin is USER scope and PRIVATE.
-- [x] Create a separate public repository.
-- [ ] Export and archive the exact private 0.3.11 package for reproducible comparison.
-- [x] Copy 49 text source files into this separate repository; binary icon asset remains pending.
-- [x] Automated scan of copied text sources for common API-key patterns, email addresses, and private/preview URLs found no matches. Calendar dates in changelogs were false positives.
-- [ ] Complete human review of intellectual-property ownership, third-party attributions, and all public-facing content.
+## Product scope
+
+- [x] One Orchestrator Skill.
+- [x] Five specialist Skills.
+- [x] Two baseline support utilities: Host Workspace Operator and Sandbox Python Executor.
+- [x] English primary Skills and Czech translations.
+- [x] No claim of hosted backend, model/API access, persistent background execution, or MCP server.
+
+## Branding and listing
+
+- [x] Product-specific square icon and light/dark horizontal SVG lockups created.
+- [x] Brand rationale documented.
+- [x] Manifest has five concise capabilities and three starter prompts.
+- [x] Website, support, privacy, and terms URLs point to HTTPS pages verified with HTTP 200.
+- [x] Official directory listing pack reports listing_ready with no missing fields.
+- [ ] Publisher/developer identity must be confirmed against the actual directory publisher account.
+- [ ] Final directory listing must be reviewed in the destination portal.
 
 ## Package validation
-- [x] Confirm both JSON manifests parse and agree on public package name braincore-ai, version 0.3.12, display name, and short description. Full platform schema validation remains pending.
-- [ ] Validate all six Skills, their metadata, references, translations, and links.
-- [ ] Check that no Skill promises capabilities, tools, persistent execution, or account access that the host does not provide.
-- [ ] Review safety, privacy, and prompt-injection handling.
-- [ ] Resolve the project license and third-party attribution questions.
-- [ ] Decide whether public distribution includes all Skills or a reduced, reviewed set.
-- [ ] Run the new GitHub Actions package workflow, download the ZIP artifact, and inspect its contents.
 
-## Public listing and policy
-- [x] Draft project overview page.
-- [x] Draft preliminary privacy notice.
-- [x] Draft preliminary terms of use.
-- [x] Add support contact route through GitHub Issues.
-- [ ] Review legal wording and identify the actual publisher/operator information.
-- [ ] Confirm whether the selected platform submission path requires additional verified website, support, privacy, and terms URLs.
-- [ ] Enable GitHub Pages in repository Settings using GitHub Actions and verify every page over HTTPS. Deployment workflow has been added.
-- [ ] Complete publisher identity verification in the platform dashboard.
+- [x] Agent and Codex manifests are aligned.
+- [x] Agent archive built separately with exactly one manifest.
+- [x] Codex archive built separately with exactly one manifest.
+- [x] Custom validator passed for both source targets.
+- [x] Both archives passed fresh-extraction verification.
+- [x] Both archives contain eight Skills and 79 files.
 
-## Functional and quality review
-- [x] Prepare five positive and three negative acceptance scenarios in TEST-PLAN.md (not yet executed; MCP-only review requirements do not automatically apply to this Skills-only package).
-- [ ] Run all applicable tests in the intended host and record evidence. All proposed scenarios remain NOT RUN.
-- [ ] Confirm that every advertised feature is implemented and reproducible.
-- [ ] Prepare release notes and a concise walkthrough if required.
-- [ ] Check accessibility, mobile layout, and broken links.
+| Package | Size | Manifest | SHA-256 |
+|---|---:|---|---|
+| Agent Plugin | 164,293 bytes | plugin.json | d393743f2b2131cfa9ebdba4dcfa38e1c27026777e82fe093833466c6ab3f6d8 |
+| Codex Plugin | 164,328 bytes | .codex-plugin/plugin.json | 0393c56403e847d60393f58b26ca0f1313221857850859604dfa9f58c2e011ad |
 
-## Publication gate
-- [ ] Submit the reviewed public package for platform review only after all required gates pass.
-- [ ] Do not click the final publish action until the user explicitly approves publication after review.
+Full machine-readable evidence: submission/artifact-manifest.json.
 
-## Known limitations to disclose
-- The package itself is a Skills/instructions bundle, not an AI model or hosted backend.
-- It does not grant API credits, an MCP server, persistent background execution, or unrestricted account/history/contact access.
-- Recognition of friends or voice identity is not a verified capability of this package.
-- Directory listing and approval are controlled by the platform and are not guaranteed.
+## Official review limitation
 
+- [x] Plugin Autopilot reviewer evaluation suite: 7/7 evaluation cases passed.
+- [ ] Full official package review remains BLOCKED on the current Windows host because the bundled validator requires POSIX directory file-descriptor enumeration.
+- [ ] Official archive verification must be rerun on a compatible Linux host. Do not bypass the validator's filesystem safety checks.
+- [ ] Updated GitHub Actions workflow must run successfully on the feature branch.
 
-## Current implementation note
+## Documentation and privacy
 
-- Public package name: `braincore-ai`; public preparation version: `0.3.12`.
-- Private source remains `central-ai-hub-core` version `0.3.11`, USER scope, PRIVATE. It has not been edited.
-- 49 text files from the private source package were copied into this repository, with legacy KABECORE/CENTRAL AI HUB branding normalized to BRAINCORE AI.
-- The original binary icon was not copied because the source-file reader exposes text files only. The public manifests currently omit icon paths rather than pointing to a missing asset.
-- No complete ZIP artifact has been built or validated yet. No platform submission or publication has occurred.
-- GitHub Pages deployment workflow is prepared; Pages still needs to be enabled in repository settings and deployment verified.
+- [x] Static information site deployed through GitHub Pages; latest Pages workflow run #3 succeeded.
+- [x] Homepage, privacy, terms, and support pages returned HTTP 200 during the 2026-12-22 check.
+- [x] Privacy notice explains host-managed file and Python processing.
+- [x] Terms explain host permissions, user responsibility, and no inferred license.
+- [x] Upstream support Skill provenance recorded in ATTRIBUTIONS.md.
+- [ ] Complete legal review of upstream redistribution rights.
+- [ ] Select an explicit repository/package license. No license is inferred or invented.
 
-- Initial GitHub Pages workflow run failed at `configure-pages` because Pages is not enabled/configured for Actions. No site deployment occurred. Enable Pages in repository Settings before retrying.
+## Quality and acceptance
 
-- A reproducible ZIP-build workflow has been added. It validates both manifests and the six primary Skill headers before producing an artifact; it has not yet been run.
+- [x] Custom repository/package validation passed for Agent and Codex targets.
+- [x] Custom archive verification passed after fresh extraction for both targets.
+- [x] Directory listing pack has no missing fields.
+- [ ] Execute seven positive, four negative, and three edge cases in the actual target host.
+- [ ] Complete independent privacy, security, and listing review.
+- [ ] Confirm all public claims match verified behavior.
+
+## Release blockers
+
+1. Publisher identity confirmation.
+2. License selection and third-party rights review.
+3. Full official package review on a compatible Linux host.
+4. Successful GitHub Actions run on the feature branch.
+5. Target-host functional acceptance tests.
+6. Final human review of directory listing and portal pricing.
+
+**No directory submission, plugin publication, or merge to the public repository's main branch is authorized by this checklist.**

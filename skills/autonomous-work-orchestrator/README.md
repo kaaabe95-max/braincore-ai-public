@@ -1,39 +1,50 @@
-# AUTONOMOUS WORK ORCHESTRATOR
+# Autonomous Work Orchestrator
 
-- **Skill ID:** `autonomous-work-orchestrator`
-- **Version:** `1.4.1`
-- **Status:** English primary version; repository-validated; target-platform functional testing not yet verified
-- **Main file:** [SKILL.md](./SKILL.md)
+- **ID:** `autonomous-work-orchestrator`
+- **Version:** `1.5.0`
+- **Status:** repository structure and registry updated; target-host execution remains unverified
+- **Role:** coordinator for the BRAINCORE AI Skill team
 
 ## Purpose
 
-Coordinates substantial projects from goal to verified delivery. It selects relevant available specialist Skills and tools, plans dependencies, performs authorized work in batches, respects approval gates, and reports what was actually completed and tested.
+Turns a user goal into a bounded multi-step plan, selects the smallest sufficient set of specialist Skills, coordinates their work, and verifies the result before reporting completion.
 
-## Specialist Skills
+The Orchestrator is a coordinator, not a substitute for specialist expertise. It does not imply continuous background execution, an MCP server, unrestricted host access, or capabilities that the current platform does not expose.
 
-- A relevant domain-specialist Skill, when available in the active environment.
-- DEEP RESEARCHER — for evidence-led research and source verification.
-- SKILL ARCHITECT — for Skill design, validation, and maintenance.
-- SOFTWARE ENGINEERING SPECIALIST — for websites, applications, APIs, databases, coding, debugging, code review, and software testing.
-- INDEPENDENT QUALITY ASSURANCE SPECIALIST — for read-only acceptance review and evidence-based verification.
+## Five specialist Skills
 
-The first-party specialist index is [references/specialist-registry.json](./references/specialist-registry.json). It describes packaged Skills and capability families; it does not provide external tools or customer credentials.
+1. **Deep Researcher** — evidence-led research, source comparison, and structured findings.
+2. **Software Engineering Specialist** — architecture, implementation, debugging, and repository workflows.
+3. **Independent QA Specialist** — independent testing, risk analysis, and acceptance verification.
+4. **Plugin Engineering and Assurance** — plugin architecture, permissions, privacy, compatibility, evaluation, packaging, and release readiness.
+5. **Skill Architect** — design, validation, versioning, and maintenance of reusable Skills.
 
-A specialist must actually be available before it can be selected. The Orchestrator does not create tools, access, permissions, or background execution.
+## Two baseline support utilities
+
+- **Host Workspace Operator** — uses host-provided file and repository capabilities when available and authorized.
+- **Sandbox Python Executor** — performs deterministic local computation and file validation when host-native Python is available.
+
+Support utilities are listed separately in `references/specialist-registry.json`. They are not specialist workers and do not grant filesystem access, shell permissions, Python access, or an MCP dependency.
+
+## Routing and verification
+
+- Read the specialist registry before selecting a worker.
+- Dispatch only the smallest sufficient specialist set.
+- Use support utilities only when the host exposes the corresponding capability.
+- Keep task ownership, dependencies, and acceptance criteria explicit.
+- Verify outputs independently; never mark unexecuted tests as passed.
+- Preserve user changes and require approval for destructive, paid, production, or irreversible actions.
 
 ## Package contents
 
-- `SKILL.md` — English primary orchestration workflow.
-- `README.md` — package overview and usage notes.
-- `CHANGELOG.md` — version history.
-- `references/specialist-registry.json` — first-party specialist discovery metadata.
-- `translations/cs/` — version-aligned Czech source files.
+- `SKILL.md` — primary English orchestration instructions.
+- `references/specialist-registry.json` — five specialists and two non-dispatchable support utilities.
+- `translations/cs/` — Czech instructions and documentation.
 
 ## Compatibility
 
-Portable Markdown instructions with Agent Skills-style metadata. Import, recognition, activation, and functional behavior must be verified separately for each target platform.
+Portable Agent Skills-style Markdown. Actual tool availability and activation depend on the host platform and must be tested separately.
 
+## Quality status
 
-## Public distribution note
-
-This public BRAINCORE AI package copy does not grant account access, permissions, model credits, or persistent background execution. Use only host-provided tools and authorized context.
+**PASS WITH LIMITATIONS — repository-level checks only.** Registry structure and package references are maintained in this repository. Functional routing, specialist handoff, and host capability detection still require target-platform tests.

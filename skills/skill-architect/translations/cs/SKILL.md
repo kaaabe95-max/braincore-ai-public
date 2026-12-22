@@ -1,8 +1,8 @@
 ---
 name: skill-architect
-description: Design, create, validate, document, and maintain reusable AI Skills according to the BRAINCORE AI standard, including duplicate analysis, test planning, and release reporting.
+description: Navrhuje, vytváří, validuje, dokumentuje a udržuje znovupoužitelné AI Skills podle standardu BRAINCORE AI, včetně kontroly duplicit, plánování testů a release reportů.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # BRAINCORE AI — SKILL ARCHITECT
@@ -83,7 +83,7 @@ Vysvětli překryvy a důvod rozhodnutí. Nevytvářej nový Skill pouze kvůli 
 
 Urči stabilní identifikátor ve formátu lowercase kebab-case. Navrhni:
 - název pro uživatele;
-- identifikátor a počáteční verzi uloženou jako řetězec v `metadata.version`;
+- identifikátor a počáteční verzi uloženou jako řetězec v `metadata.version` u vlastních Skills BRAINCORE AI; upstream podpůrná utilita bez verze se smí zachovat pouze podle zdokumentované výjimky;
 - krátký popis pro metadata;
 - cílové platformy a stav ověření;
 - povinné a volitelné nástroje;
@@ -95,7 +95,7 @@ Základní balíček vždy obsahuje SKILL.md, README.md a CHANGELOG.md. Doplňko
 
 ### Krok 4 — Tvorba obsahu
 
-Vytvoř kompletní balíček podle přiložené šablony `references/SKILL-TEMPLATE.md` a standardu `references/CENTRAL-AI-HUB-STANDARD.md`. Pokud je dostupná novější verze standardu v cílovém repozitáři, ověř ji a upřednostni ji; jinak transparentně použij přiloženou verzi. SKILL.md musí pokrýt účel, aktivaci, hranice, vstupy, postup, rozhodovací pravidla, kvalitu, bezpečnost, limity, výstup a závěrečný report.
+Vytvoř kompletní balíček podle přiložené šablony `references/SKILL-TEMPLATE.md` a standardu `references/BRAINCORE-AI-STANDARD.md`. Pokud je dostupná novější verze standardu v cílovém repozitáři, ověř ji a upřednostni ji; jinak transparentně použij přiloženou verzi. SKILL.md musí pokrýt účel, aktivaci, hranice, vstupy, postup, rozhodovací pravidla, kvalitu, bezpečnost, limity, výstup a závěrečný report.
 
 README musí popsat účel, verzi, stav, obsah, předpoklady, omezení, instalaci a kompatibilitu. CHANGELOG musí zaznamenat verzi, datum nebo stav vydání a podstatné změny.
 
@@ -115,7 +115,7 @@ Scénáře označ jako **NOT TESTED**, dokud nejsou skutečně provedeny. Po tes
 ### Krok 6 — Kontrola kvality
 
 Proveď kontrolu:
-- YAML frontmatter podle Agent Skills formátu, včetně `name`, `description` a `metadata.version`;
+- YAML frontmatter podle formátu Agent Skills, včetně `name` a `description`; `metadata.version` je povinné u vlastních Skills BRAINCORE AI, zatímco upstream podpůrné utility bez verze jsou povoleny pouze podle zdokumentované výjimky;
 - shody názvu adresáře a metadata name;
 - Semantic Versioning;
 - úplnosti povinných souborů;
@@ -136,7 +136,7 @@ Používej Semantic Versioning:
 - MINOR pro novou zpětně kompatibilní schopnost;
 - PATCH pro opravy a drobná zpřesnění.
 
-Nový Skill začíná obvykle na 1.0.0, pokud je jeho účel a balíček dostatečně definován. Pokud jde jen o experimentální návrh, označ jej jako draft a nevydávej jej jako stabilní.
+Nový Skill vytvořený BRAINCORE AI začíná obvykle na 1.0.0, pokud je jeho účel a balíček dostatečně definován. U upstream podpůrné utility, jejíž kanonický zdroj verzi neuvádí, žádnou nevymýšlej; zachovej původní frontmatter a zaznamenej původ. Experimentální návrh označ jako draft a nevydávej jej jako stabilní.
 
 Přidání do katalogu označuje připravenost balíčku v repozitáři, nikoli automaticky ověřenou kompatibilitu ve všech platformách.
 

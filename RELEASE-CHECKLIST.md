@@ -10,7 +10,8 @@
 - [x] Create a separate public repository.
 - [ ] Export and archive the exact private 0.3.11 package for reproducible comparison.
 - [x] Copy 49 text source files into this separate repository; binary icon asset remains pending.
-- [x] Scan copied text sources for common API-key patterns, email addresses, and private/preview URLs; none found. Calendar dates in changelogs were the only false positives. A human rights/proprietary review is still required.
+- [x] Automated scan of copied text sources for common API-key patterns, email addresses, and private/preview URLs found no matches. Calendar dates in changelogs were false positives.
+- [ ] Complete human review of intellectual-property ownership, third-party attributions, and all public-facing content.
 
 ## Package validation
 - [x] Confirm both JSON manifests parse and agree on public package name braincore-ai, version 0.3.12, display name, and short description. Full platform schema validation remains pending.
@@ -19,7 +20,7 @@
 - [ ] Review safety, privacy, and prompt-injection handling.
 - [ ] Resolve the project license and third-party attribution questions.
 - [ ] Decide whether public distribution includes all Skills or a reduced, reviewed set.
-- [ ] Create a reproducible ZIP artifact and verify its contents.
+- [ ] Run the new GitHub Actions package workflow, download the ZIP artifact, and inspect its contents.
 
 ## Public listing and policy
 - [x] Draft project overview page.
@@ -59,3 +60,5 @@
 - GitHub Pages deployment workflow is prepared; Pages still needs to be enabled in repository settings and deployment verified.
 
 - Initial GitHub Pages workflow run failed at `configure-pages` because Pages is not enabled/configured for Actions. No site deployment occurred. Enable Pages in repository Settings before retrying.
+
+- A reproducible ZIP-build workflow has been added. It validates both manifests and the six primary Skill headers before producing an artifact; it has not yet been run.

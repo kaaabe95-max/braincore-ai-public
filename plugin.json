@@ -21,8 +21,11 @@
           "Audit an AI plugin's architecture, permissions, privacy, compatibility, and release readiness."
         ],
         "brandColor": "#0BC5D8",
-        "developerName": "BRAINCORE AI"
+        "developerName": "BRAINCORE AI",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
       }
     }
-  }
+  },
+  "repository": "https://github.com/kaaabe95-max/braincore-ai-public"
 }

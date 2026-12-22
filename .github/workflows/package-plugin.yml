@@ -36,7 +36,7 @@ jobs:
           assert Path("assets/icon.svg").is_file()
           for skill in sorted(Path("skills").glob("*/SKILL.md")):
               text = skill.read_text(encoding="utf-8")
-              assert text.startswith("---\\n") and "\\n---" in text, f"Missing YAML frontmatter: {skill}"
+              assert text.startswith("---") and "\n---" in text, f"Missing YAML frontmatter: {skill}"
               header = text.split("---", 2)[1]
               assert "name:" in header and "description:" in header, f"Missing name/description: {skill}"
           print("Manifest and six primary Skill checks passed.")

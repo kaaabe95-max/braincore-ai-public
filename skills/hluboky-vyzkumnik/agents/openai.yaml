@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deep Researcher"
+  short_description: "Evidence-led research and source verification"
+  default_prompt: "Research this topic thoroughly and verify the evidence."

@@ -32,8 +32,8 @@
 - [ ] Complete publisher identity verification in the platform dashboard.
 
 ## Functional and quality review
-- [ ] Prepare at least five positive and three negative test cases if required by the current MCP submission route.
-- [ ] Run all applicable tests and record evidence.
+- [x] Prepare five positive and three negative acceptance scenarios in TEST-PLAN.md (not yet executed; MCP-only review requirements do not automatically apply to this Skills-only package).
+- [ ] Run all applicable tests in the intended host and record evidence. All proposed scenarios remain NOT RUN.
 - [ ] Confirm that every advertised feature is implemented and reproducible.
 - [ ] Prepare release notes and a concise walkthrough if required.
 - [ ] Check accessibility, mobile layout, and broken links.
@@ -57,3 +57,5 @@
 - The original binary icon was not copied because the source-file reader exposes text files only. The public manifests currently omit icon paths rather than pointing to a missing asset.
 - No complete ZIP artifact has been built or validated yet. No platform submission or publication has occurred.
 - GitHub Pages deployment workflow is prepared; Pages still needs to be enabled in repository settings and deployment verified.
+
+- Initial GitHub Pages workflow run failed at `configure-pages` because Pages is not enabled/configured for Actions. No site deployment occurred. Enable Pages in repository Settings before retrying.

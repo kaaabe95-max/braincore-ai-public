@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "registry_version": "1.3.0",
+  "purpose": "First-party specialist discovery metadata for BRAINCORE AI Core. The registry describes packaged Skills; it does not grant tools, permissions, credentials, or service access.",
+  "selection_policy": {
+    "match_task_intent": true,
+    "select_minimum_sufficient_specialists": true,
+    "allow_multiple_specialists_when_dependencies_require": true,
+    "verify_skill_package_available_before_selection": true,
+    "verify_tool_capabilities_at_runtime": true,
+    "never_assume_developer_accounts_or_connectors_are_available_to_customers": true,
+    "if_required_capability_missing": "Continue independent work, disclose the missing capability, and offer a setup path or a safe fallback.",
+    "if_no_specialist_matches": "Use the general orchestrator only for coordination; do not invent domain expertise.",
+    "independent_verification_for_material_deliverables": true,
+    "avoid_auto_selecting_for_simple_tasks": true
+  },
+  "specialists": [
+    {
+      "id": "autonomous-work-orchestrator",
+      "name": "Autonomous Work Orchestrator",
+      "version": "1.4.1",
+      "package": "../SKILL.md",
+      "role": "Coordinates substantial multi-step work, dependencies, available specialists, tools, approvals, and verified delivery.",
+      "triggers": [
+        "multi-step project",
+        "end-to-end execution",
+        "cross-domain coordination",
+        "project planning and delivery"
+      ],
+      "tool_families": [
+        "available connected tools",
+        "repository and file access",
+        "research tools",
+        "authorized computer or app integrations"
+      ],
+      "tool_policy": "Discover tools and exact schemas from the active host; no connector is assumed.",
+      "safety": [
+        "preserve least privilege",
+        "approval gates for cost and consequential actions",
+        "truthful status and verification"
+      ],
+      "routing_role": "coordinator",
+      "dispatchable": false
+    },
+    {
+      "id": "hluboky-vyzkumnik",
+      "name": "Deep Researcher",
+      "version": "1.2.0",
+      "package": "../../hluboky-vyzkumnik/SKILL.md",
+      "role": "Performs evidence-led research, source verification, comparison, and structured research reporting.",
+      "triggers": [
+        "deep research",
+        "fact verification",
+        "current technical documentation",
+        "provider or market comparison",
+        "due diligence"
+      ],
+      "tool_families": [
+        "web search",
+        "official documentation",
+        "public records",
+        "document and PDF reading"
+      ],
+      "tool_policy": "Use only research sources actually available; cite sources and distinguish evidence from inference.",
+      "safety": [
+        "respect privacy",
+        "verify source authority and freshness",
+        "do not infer unsupported facts"
+      ],
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    },
+    {
+      "id": "skill-architect",
+      "name": "Skill Architect",
+      "version": "1.3.0",
+      "package": "../../skill-architect/SKILL.md",
+      "role": "Designs, validates, versions, documents, and maintains reusable AI Skills.",
+      "triggers": [
+        "create an AI Skill",
+        "modify a Skill",
+        "skill catalog or metadata",
+        "skill quality review",
+        "skill testing and release"
+      ],
+      "tool_families": [
+        "file access",
+        "repository access",
+        "schema and test tools"
+      ],
+      "tool_policy": "Inspect the existing catalog, standard, template, and validator before making changes.",
+      "safety": [
+        "avoid duplicate Skills",
+        "preserve version history",
+        "do not claim unperformed platform tests"
+      ],
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    },
+    {
+      "id": "software-engineering",
+      "name": "Software Engineering Specialist",
+      "version": "1.0.0",
+      "package": "../../software-engineering/SKILL.md",
+      "role": "Acts as a senior software engineering team for websites, applications, APIs, databases, integrations, and code repositories.",
+      "triggers": [
+        "build a website",
+        "create or improve an app",
+        "programming or coding",
+        "debug or fix code",
+        "code review",
+        "refactor",
+        "database or API engineering",
+        "software architecture",
+        "automated tests",
+        "application security"
+      ],
+      "tool_families": [
+        "repository and source-control tools",
+        "file system and code editing",
+        "terminal or sandbox execution",
+        "test and build runners",
+        "browser automation",
+        "database tools",
+        "deployment tools"
+      ],
+      "tool_policy": "Discover the host's available tools, inspect their schemas, and verify user-specific access before execution. Never assume a coding connector, terminal, browser, database, or deployment tool is installed.",
+      "safety": [
+        "inspect existing project before edits",
+        "never expose secrets",
+        "server-side authorization",
+        "test failure paths",
+        "no paid operations or production deployment without approval",
+        "no merge to protected branch without approval"
+      ],
+      "fallback": "If code execution or repository access is unavailable, provide a precise implementation plan or patch only; clearly label it as not executed or tested.",
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    },
+    {
+      "id": "independent-quality-assurance",
+      "name": "Independent Quality Assurance Specialist",
+      "version": "1.0.0",
+      "package": "../../independent-quality-assurance/SKILL.md",
+      "role": "Performs read-only, evidence-based acceptance review of substantial software, product flows, research, documents, generated files, and automations; returns prioritized findings to the Orchestrator.",
+      "triggers": [
+        "independent acceptance review",
+        "verify completed deliverable",
+        "end-to-end verification",
+        "release readiness",
+        "audit acceptance criteria",
+        "second-pass quality review"
+      ],
+      "tool_families": [
+        "read-only repository and file access",
+        "available test and build outputs",
+        "authorized browser and product inspection",
+        "source and document inspection"
+      ],
+      "tool_policy": "Use only tools actually available in the active host. Prefer read-only inspection; do not infer end-to-end success from static checks, screenshots, or mocks.",
+      "safety": [
+        "read-only by default",
+        "challenge suspected findings against surrounding context",
+        "mark unavailable checks NOT TESTED or BLOCKED",
+        "no paid or production side effects without approval",
+        "no automatic fixes, merges, or publication"
+      ],
+      "fallback": "If independent session or runtime access is unavailable, perform a distinct second-pass review with available evidence and disclose the limitation.",
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    },
+    {
+      "id": "plugin-engineering-assurance",
+      "name": "Plugin Engineering and Assurance",
+      "version": "1.0.0",
+      "package": "../../plugin-engineering-assurance/SKILL.md",
+      "role": "Designs, audits, validates, secures, evaluates, packages, and prepares AI agent plugins for release while preserving the Orchestrator's authority and existing specialist boundaries.",
+      "triggers": [
+        "AI plugin architecture or conversion",
+        "plugin manifest or package audit",
+        "MCP or app runtime review",
+        "plugin privacy and permission review",
+        "plugin compatibility and evaluation",
+        "plugin packaging or submission readiness"
+      ],
+      "tool_families": [
+        "repository and file access",
+        "official platform documentation",
+        "manifest and package validators",
+        "available test and build runners",
+        "authorized host installation and browser inspection"
+      ],
+      "tool_policy": "Discover exact tools and schemas from the active host. Treat external Plugin Autopilot skills as optional references only; never assume a tool, account, permission, or runtime is available.",
+      "safety": [
+        "Orchestrator remains the sole coordinator",
+        "least privilege and data minimization",
+        "no third-party copying without provenance and rights review",
+        "no paid actions, production deployment, merge, deletion, or publication without approval",
+        "never claim unperformed runtime or platform tests"
+      ],
+      "fallback": "If plugin-specific runtime or host testing is unavailable, perform read-only package analysis and static checks where possible; mark runtime compatibility NOT VERIFIED.",
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    }
+  ]
+}

@@ -32,3 +32,8 @@ A specialist must actually be available before it can be selected. The Orchestra
 ## Compatibility
 
 Portable Markdown instructions with Agent Skills-style metadata. Import, recognition, activation, and functional behavior must be verified separately for each target platform.
+
+
+## Public distribution note
+
+This public BRAINCORE AI package copy does not grant account access, permissions, model credits, or persistent background execution. Use only host-provided tools and authorized context.

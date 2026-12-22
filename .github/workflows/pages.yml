@@ -1,4 +1,5 @@
 name: Deploy project information site
+# Deploys the public project information pages from docs/.
 
 on:
   push:

@@ -3,12 +3,6 @@ name: Build BRAINCORE AI plugin ZIP
 on:
   push:
     branches: [main]
-    paths:
-      - "plugin.json"
-      - ".codex-plugin/**"
-      - "skills/**"
-      - "assets/**"
-      - ".github/workflows/package-plugin.yml"
   workflow_dispatch:
 
 permissions:

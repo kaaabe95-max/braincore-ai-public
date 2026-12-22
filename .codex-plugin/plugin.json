@@ -1,0 +1,25 @@
+{
+  "interface": {
+    "displayName": "BRAINCORE AI",
+    "shortDescription": "AI workflow orchestration",
+    "longDescription": "BRAINCORE AI coordinates multi-step project work through six packaged Skills: the Autonomous Work Orchestrator and five specialist Skills for deep research, software engineering, independent quality assurance, plugin engineering assurance, and Skill architecture. This package provides instructions and references, not model access, API credits, hosted execution, persistent background processing, or an MCP server. Actual capabilities depend on the host platform, connected tools, permissions, and conversation context.",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Build, debug, review, and test a website or software application.",
+      "Research complex questions and verify facts with evidence.",
+      "Coordinate projects, independently verify deliverables, and design reusable Skills.",
+      "Audit an AI plugin's architecture, permissions, privacy, compatibility, and release readiness."
+    ],
+    "brandColor": "#0BC5D8",
+    "developerName": "BRAINCORE AI"
+  },
+  "name": "braincore-ai",
+  "version": "0.3.12",
+  "description": "AI workflow orchestration with six focused Skills for research, software engineering, quality assurance, and project coordination.",
+  "author": {
+    "name": "BRAINCORE AI"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

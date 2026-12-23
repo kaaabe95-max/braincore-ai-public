@@ -2,7 +2,7 @@
 name: plugin-engineering-assurance
 description: Navrhuje, kontroluje, validuje, zabezpečuje a připravuje AI pluginy a jejich Skills k vydání. Použij při kontrole architektury, manifestů, běhového prostředí, soukromí, oprávnění, balíčků, kompatibility, testování a připravenosti k publikaci.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # BRAINCORE AI — INŽENÝRSTVÍ A ZAJIŠTĚNÍ KVALITY PLUGINŮ
@@ -32,7 +32,7 @@ Pro běžné programování nesouvisející s AI pluginy použij Software Engine
 - **Deep Researcher:** ověřuje aktuální oficiální dokumentaci, pravidla, schémata, podmínky poskytovatelů a další měnící se fakta.
 - **Skill Architect:** odpovídá za strukturu, metadata, verzování a kvalitu opakovaně použitelných Skills.
 - **Independent Quality Assurance:** provádí samostatnou kontrolu přijetí pouze pro čtení, pokud výsledek vyžaduje nezávislé ověření.
-- **Externí Plugin Autopilot nebo jiné externí Skills:** lze využít jako volitelné reference, pokud jsou v aktuálním prostředí dostupné. Nepřebírají řízení workflow, oprávnění ani produktová rozhodnutí.
+- **Zabalené podpůrné utility host-workspace-operator a sandbox-python-executor:** používej je pouze tehdy, když host skutečně poskytuje odpovídající schopnosti; jejich přítomnost sama neuděluje oprávnění. Ostatní externí Skills Plugin Autopilot jsou pouze volitelné reference.
 
 Orchestrator nesmí být znovu vybírán jako pracovník. Používej pouze specialisty přítomné v aktuálním registru a dostupné v hostitelském prostředí.
 

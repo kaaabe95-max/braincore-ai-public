@@ -2,7 +2,7 @@
 name: plugin-engineering-assurance
 description: Design, inspect, validate, harden, package, and prepare AI agent plugins and their Skills for release. Use for plugin architecture, manifests, runtime boundaries, privacy, permissions, package safety, compatibility, evaluation, and submission readiness.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # BRAINCORE AI — PLUGIN ENGINEERING AND ASSURANCE
@@ -32,7 +32,7 @@ Do not use it for ordinary software work unrelated to an AI plugin. Route genera
 - **Deep Researcher:** verifies current platform documentation, policy, schemas, provider terms, and other changing external facts.
 - **Skill Architect:** owns reusable Skill structure, metadata, versioning, and quality standards.
 - **Independent Quality Assurance:** performs a separate read-only acceptance review when material deliverables require independent verification.
-- **External Plugin Autopilot or other third-party Skills:** may be consulted as optional references when exposed by the active host. They do not gain control of the workflow, permissions, or product decisions.
+- **Bundled support utilities host-workspace-operator and sandbox-python-executor:** use them only when the active host actually exposes the corresponding capabilities; their presence does not grant permissions. Other external Plugin Autopilot Skills remain optional references.
 
 Do not recursively dispatch the Orchestrator. Use only specialists present in the current first-party registry and available in the active host.
 

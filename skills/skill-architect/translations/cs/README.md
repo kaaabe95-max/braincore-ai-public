@@ -1,55 +1,52 @@
 # SKILL ARCHITECT
 
-- **Identifier:** `skill-architect`
-- **Version:** `1.3.0`
-- **Status:** Repository-validated; target-platform functional testing not yet verified
-- **Category:** Skill design, governance, and quality engineering
+- **Identifikátor:** `skill-architect`
+- **Verze:** `1.3.1`
+- **Stav:** Anglická primární verze; struktura repozitáře ověřena; funkční testování v cílové platformě zatím neověřeno
+- **Kategorie:** Návrh Skills, správa standardů a kontrola kvality
 
-## Purpose
+## Účel
 
-Designs, creates, validates, documents, and maintains reusable AI Skills. It checks for overlap with an available catalog, prepares a complete package, and applies explicit quality, safety, versioning, and release criteria.
+Navrhuje, vytváří, validuje, dokumentuje a udržuje znovupoužitelné AI Skills. Kontroluje překryvy s dostupným katalogem, připravuje kompletní balíčky a uplatňuje jasná pravidla kvality, bezpečnosti, verzování a vydávání.
 
-## Main capabilities
+## Hlavní schopnosti
 
-- Analyze a Skill request and define its scope.
-- Compare the request with an available catalog and avoid unnecessary duplicates.
-- Decide whether to create a new Skill or extend an existing one.
-- Design platform-aware, tool-aware, and security-aware instructions.
-- Produce the required package files and test scenarios.
-- Check metadata, links, versioning, safety, and catalog consistency.
-- Prepare a truthful release report.
+- Analyzovat zadání Skillu a vymezit jeho rozsah.
+- Porovnat návrh s dostupným katalogem a předcházet zbytečným duplicitám.
+- Rozhodnout, zda vytvořit nový Skill, nebo rozšířit existující.
+- Navrhnout instrukce s ohledem na platformu, nástroje a bezpečnost.
+- Připravit soubory balíčku, reference a funkční testovací scénáře.
+- Kontrolovat metadata, odkazy, verzování, bezpečnost a soulad s katalogem.
+- Připravit poctivý release report.
 
-## Package contents
+## Obsah balíčku
 
-- `SKILL.md` — complete operating instructions.
-- `README.md` — package overview and usage notes.
-- `CHANGELOG.md` — version history.
-- `references/CENTRAL-AI-HUB-STANDARD.md` — bundled Skill quality and governance standard.
-- `references/QUALITY-CHECKLIST.md` — bundled review checklist.
-- `references/SKILL-TEMPLATE.md` — reusable package template.
-- `tests/skill-architect-scenarios.md` — functional test specifications.
+- `SKILL.md` — primární anglické provozní instrukce.
+- `README.md` — přehled balíčku a pokyny k použití.
+- `CHANGELOG.md` — historie verzí.
+- `references/` — anglický standard, kontrolní seznam kvality a šablona Skillu.
+- `tests/skill-architect-scenarios.md` — specifikace funkčních testů.
+- `translations/cs/` — české zdrojové a referenční soubory.
 
-## Requirements and limitations
+## Požadavky a omezení
 
-The Skill can inspect an external catalog, repository, or platform only when the active environment provides the necessary access and tools. If a catalog or reference is unavailable, it must state that limitation and must not claim a completed duplicate or compatibility check.
+Skill může kontrolovat externí katalog, repozitář nebo platformu pouze tehdy, pokud aktuální prostředí poskytuje potřebný přístup a nástroje. Pokud katalog nebo reference nejsou dostupné, musí tuto skutečnost uvést a nesmí tvrdit, že kontrola duplicit nebo kompatibility byla dokončena.
 
-Markdown portability does not prove automatic activation or functional compatibility. Test status must remain **NOT TESTED** until scenarios are actually executed in a named environment.
+Přenositelnost Markdownu nedokazuje automatickou aktivaci ani funkční kompatibilitu. Stav testů musí zůstat **NOT TESTED**, dokud nejsou scénáře skutečně provedeny v pojmenovaném prostředí.
 
-## Compatibility
+## Kompatibilita
 
-- **Portable source:** Markdown instructions are designed to be platform-neutral.
-- **Imported / Recognized / Functionally tested / Verified compatible:** Not yet verified by this package.
-- Platform-specific installation and activation must be checked against current official documentation.
+Přenositelné Markdown instrukce s metadaty ve stylu Agent Skills. Instalaci a aktivaci pro konkrétní platformu je nutné ověřit samostatně.
 
-## Quality status
+## Stav kvality
 
-**PASS WITH LIMITATIONS — repository-validated.** The package passed repository metadata, structure, and relative-link validation. Functional scenarios remain NOT TESTED in a target platform. Platform import, recognition, activation, and compatibility are not verified.
+**PASS WITH LIMITATIONS — ověřeno na úrovni repozitáře.** Balíček prošel kontrolou metadat, struktury a relativních odkazů. Funkční scénáře zůstávají v cílové platformě NOT TESTED. Import, rozpoznání, aktivace a kompatibilita platformy nejsou ověřeny.
 
-## Files
+## Soubory
 
 - [SKILL.md](./SKILL.md)
 - [CHANGELOG.md](./CHANGELOG.md)
-- [Functional scenarios](../../tests/skill-architect-scenarios.md)
-- [Bundled standard](./references/CENTRAL-AI-HUB-STANDARD.md)
-- [Quality checklist](./references/QUALITY-CHECKLIST.md)
-- [Skill template](./references/SKILL-TEMPLATE.md)
+- [Funkční scénáře](../../tests/skill-architect-scenarios.md)
+- [Standard BRAINCORE AI](./references/BRAINCORE-AI-STANDARD.md)
+- [Kontrolní seznam kvality](./references/QUALITY-CHECKLIST.md)
+- [Šablona Skillu](./references/SKILL-TEMPLATE.md)

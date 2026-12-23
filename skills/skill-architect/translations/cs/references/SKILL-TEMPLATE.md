@@ -94,7 +94,7 @@ U významnější práce vždy uveď:
 
 Před vydáním:
 1. Prostuduj existující katalog BRAINCORE AI a zkontroluj duplicity.
-2. Použij [BRAINCORE AI Standard](./CENTRAL-AI-HUB-STANDARD.md).
+2. Použij [BRAINCORE AI Standard](./BRAINCORE-AI-STANDARD.md).
 3. Doplň README.md a CHANGELOG.md.
 4. Proveď statickou kontrolu a alespoň tři funkční scénáře.
 5. Aktualizuj root katalog.

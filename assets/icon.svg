@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">BRAINCORE AI</title>
-  <desc id="desc">A stylized cyan neural core inside a dark circular field.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102d42"/><stop offset="1" stop-color="#07111d"/></linearGradient>
-    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#77f4ef"/><stop offset="1" stop-color="#0bc5d8"/></linearGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect x="18" y="18" width="476" height="476" rx="112" fill="url(#bg)" stroke="#24516a" stroke-width="8"/>
-  <g fill="none" stroke="url(#cyan)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-    <path d="M256 104v52M256 356v52M104 256h52M356 256h52M148 148l38 38M326 326l38 38M364 148l-38 38M186 326l-38 38"/>
-    <path d="M256 160c-46-34-104 0-104 54 0 22 11 39 28 51-17 12-28 29-28 51 0 54 58 88 104 54 46 34 104 0 104-54 0-22-11-39-28-51 17-12 28-29 28-51 0-54-58-88-104-54z"/>
-    <path d="M256 160v192M180 214h152M180 298h152"/>
-  </g>
-  <g fill="#eaffff"><circle cx="256" cy="104" r="11"/><circle cx="256" cy="408" r="11"/><circle cx="104" cy="256" r="11"/><circle cx="408" cy="256" r="11"/></g>
+<title id="title">BRAINCORE AI</title>
+<desc id="desc">Three modular work lanes routed through one central orchestration spine.</desc>
+<rect width="512" height="512" rx="104" fill="#0B1220"/>
+<g transform="translate(0 0)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M256 74 V438" fill="none" stroke="#20D6E3" stroke-width="24"/>
+  <path d="M256 142 H360" fill="none" stroke="#20D6E3" stroke-width="20"/>
+  <path d="M256 256 H152" fill="none" stroke="#9A7BFF" stroke-width="20"/>
+  <path d="M256 370 H360" fill="none" stroke="#20D6E3" stroke-width="20"/>
+  <rect x="352" y="98" width="112" height="88" rx="22" fill="#1A2B43" stroke="#20D6E3" stroke-width="9"/>
+  <rect x="48" y="212" width="112" height="88" rx="22" fill="#24213F" stroke="#9A7BFF" stroke-width="9"/>
+  <rect x="352" y="326" width="112" height="88" rx="22" fill="#1A2B43" stroke="#20D6E3" stroke-width="9"/>
+  <path d="M376 128 H438 M376 152 H420" stroke="#9DECF2" stroke-width="8" fill="none"/>
+  <path d="M72 242 H134 M72 266 H116" stroke="#C9BCFF" stroke-width="8" fill="none"/>
+  <path d="M376 356 H438 M376 380 H420" stroke="#9DECF2" stroke-width="8" fill="none"/>
+  <path d="M256 226 L286 256 L256 286 L226 256 Z" fill="#F2FBFF" stroke="#0B1220" stroke-width="8"/>
+</g>
 </svg>

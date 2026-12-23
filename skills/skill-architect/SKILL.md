@@ -2,7 +2,7 @@
 name: skill-architect
 description: Design, create, validate, document, and maintain reusable AI Skills. Use for Skill architecture, duplicate analysis, metadata and package design, test planning, quality review, versioning, and release preparation.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # BRAINCORE AI — SKILL ARCHITECT
@@ -83,7 +83,7 @@ Explain overlaps and the reason for the decision. Do not create a new Skill mere
 
 Choose a stable lowercase kebab-case identifier. Define:
 - user-facing name;
-- identifier and initial version in the string field `metadata.version`;
+- identifier and initial version in the string field `metadata.version` for BRAINCORE-authored Skills; retain a versionless upstream utility only under the documented exception;
 - concise metadata description;
 - target platforms and verification status;
 - required and optional tools;
@@ -95,7 +95,7 @@ The basic package always contains `SKILL.md`, `README.md`, and `CHANGELOG.md`. A
 
 ### Step 4 — Create the content
 
-Use the bundled `references/SKILL-TEMPLATE.md` and `references/CENTRAL-AI-HUB-STANDARD.md`. If a newer standard is available in the target repository, verify and prefer it; otherwise transparently use the bundled version. `SKILL.md` must cover purpose, activation, boundaries, inputs, workflow, decision rules, quality, safety, limitations, output, and final reporting.
+Use the bundled `references/SKILL-TEMPLATE.md` and `references/BRAINCORE-AI-STANDARD.md`. If a newer standard is available in the target repository, verify and prefer it; otherwise transparently use the bundled version. `SKILL.md` must cover purpose, activation, boundaries, inputs, workflow, decision rules, quality, safety, limitations, output, and final reporting.
 
 `README.md` must describe purpose, version, status, package contents, prerequisites, limitations, installation, and compatibility. `CHANGELOG.md` must record the version, date or release status, and material changes.
 
@@ -115,7 +115,7 @@ Mark scenarios **NOT TESTED** until they are actually executed. After testing, r
 ### Step 6 — Quality review
 
 Check:
-- YAML frontmatter against the Agent Skills format, including `name`, `description`, and `metadata.version`;
+- YAML frontmatter against the Agent Skills format, including `name` and `description`, plus `metadata.version` for BRAINCORE-authored Skills; versionless upstream support utilities are allowed only under the documented exception;
 - directory-name and metadata-name consistency;
 - Semantic Versioning;
 - required package files;
@@ -136,7 +136,7 @@ Use Semantic Versioning:
 - **MINOR:** new backward-compatible capability;
 - **PATCH:** fixes and small clarifications.
 
-A new Skill usually starts at 1.0.0 once its purpose and package are sufficiently defined. If it is only an experiment, mark it as a draft rather than a stable release.
+A new BRAINCORE-authored Skill usually starts at 1.0.0 once its purpose and package are sufficiently defined. Do not invent a version for an upstream support utility whose canonical source has no version; preserve its frontmatter and document provenance instead. If a Skill is only an experiment, mark it as a draft rather than a stable release.
 
 Adding a Skill to a catalog means the repository package is prepared; it does not automatically prove compatibility across platforms.
 

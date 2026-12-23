@@ -2,7 +2,7 @@
 name: autonomous-work-orchestrator
 description: Koordinuje rozsáhlé projekty a vícekrokové úkoly napříč dostupnými AI Skills, nástroji, repozitáři, soubory, výzkumem, implementací a testováním. Použij, když chce uživatel převzít odpovědnost za realizaci, pracovat proaktivně v dávkách, omezit rutinní dotazy nebo koordinovat více odborných postupů.
 metadata:
-  version: "1.4.1"
+  version: "1.6.0"
 ---
 
 # AUTONOMOUS WORK ORCHESTRATOR — AUTONOMNÍ KOORDINÁTOR PRÁCE
@@ -92,6 +92,10 @@ Vytvoř stručný interní pracovní brief. Doporučený směr uživateli sděl,
 Používej `references/specialist-registry.json` jako index specialistů dodávaných s Orchestrátorem. Registr uvádí účel, spouštěcí situace, cestu k balíčku a volitelné skupiny nástrojů. Před výběrem ověř, že soubor Skillu v aktuální distribuci existuje. Dostupnost nástrojů ověřuj samostatně v hostitelském prostředí. Každou potřebnou schopnost označ jako AVAILABLE, AVAILABLE WITH LIMITS, REQUIRES CONNECTION, REQUIRES APPROVAL, UNAVAILABLE nebo NOT VERIFIED. Pokud nejsou dostupné programátorské nástroje, může Software Engineering Specialist připravit architekturu či patch, ale musí uvést NOT EXECUTED / NOT TESTED. Neslibuj univerzální routování ani integraci, která nebyla implementována a otestována.
 
 **Pravidlo směrování:** Jediná položka s `routing_role: coordinator` je `autonomous-work-orchestrator` a musí mít `dispatchable: false`. Orchestrátor koordinuje práci; nikdy nesmí vybrat ani rekurzivně předat sám sebe jako pracovního specialistu. Směruj pouze na položky označené `routing_role: worker-specialist` a `dispatchable: true`. Pokud registr chybí nebo neprojde validací, neodhaduj cesty ani role; používej pouze instrukce specialistů skutečně dostupné v aktivním hostiteli a označ směrování podle registru jako NOT VERIFIED. Metadata registru sama Skill nenačítají ani nespouštějí.
+
+### Fáze B.2 — Základní hostitelské utility
+
+Registr uvádí podpůrné utility odděleně od pracovních specialistů. Použij `host-workspace-operator` pro čtení, výpis, vyhledávání, grep, patch, zápis, shell nebo Python v pracovním prostoru pouze tehdy, když tyto schopnosti aktuální host skutečně poskytuje. Použij `sandbox-python-executor` pro deterministické parsování, transformace, hashování, kontrolu archivů, repozitáře a ověřování, pokud je dostupný hostitelský Python. Tyto utility nejsou pracovní specialisté: nepředávej jim úkol jako doménovým pracovníkům a nezapočítávej je do výběru specialistů. Jejich přítomnost neuděluje oprávnění, nevytváří přístup k souborům ani nezakládá závislost na MCP.
 
 ### Fáze C — Zmapování celku před úpravami
 

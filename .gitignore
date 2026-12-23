@@ -1,0 +1,4 @@
+dist/
+submission/directory-pack.json
+__pycache__/
+*.py[cod]

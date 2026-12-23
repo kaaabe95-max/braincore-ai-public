@@ -1,49 +1,50 @@
-# AUTONOMOUS WORK ORCHESTRATOR
+# Autonomous Work Orchestrator
 
-- **Skill ID:** `autonomous-work-orchestrator`
-- **Version:** `1.4.1`
-- **Status:** Repository structure validation passed; target-platform functional testing not yet verified
-- **Main file:** [SKILL.md](./SKILL.md)
+- **ID:** `autonomous-work-orchestrator`
+- **Verze:** `1.5.0`
+- **Stav:** struktura repozitáře a registr aktualizovány; vykonání v cílovém hostiteli zatím není ověřeno
+- **Role:** koordinátor týmu Skills BRAINCORE AI
 
-## Purpose
+## Účel
 
-Coordinates substantial projects from goal to verified delivery. It selects relevant specialist Skills, inspects the real project state, plans dependencies, uses available authorized tools, groups work into execution batches, reduces routine questions, and reports verified outcomes and blockers.
+Převádí uživatelský cíl na ohraničený vícekrokový plán, vybírá nejmenší potřebnou sadu odborných Skills, koordinuje jejich práci a před oznámením dokončení nezávisle ověřuje výsledek.
 
-## Use cases
+Orchestrátor koordinuje práci, nenahrazuje odborníky. Neznamená nepřetržité běhání na pozadí, existenci MCP serveru, neomezený přístup k hostiteli ani schopnosti, které aktuální platforma neposkytuje.
 
-- End-to-end project execution with minimal user coordination.
-- Continuing a project from its actual repository or file state.
-- Coordinating research, implementation, testing, and documentation.
-- Multi-step work involving multiple specialist Skills or connected tools.
-- Proactive execution where the user wants to be involved only for real decisions or approvals.
+## Pět odborných Skills
 
-## Specialist Skills
+1. **Deep Researcher** — výzkum založený na důkazech, porovnávání zdrojů a strukturované závěry.
+2. **Software Engineering Specialist** — architektura, implementace, ladění a práce s repozitáři.
+3. **Independent QA Specialist** — nezávislé testování, analýza rizik a ověřování akceptačních kritérií.
+4. **Plugin Engineering and Assurance** — architektura pluginů, oprávnění, soukromí, kompatibilita, evaluace, balení a připravenost k vydání.
+5. **Skill Architect** — návrh, validace, verzování a údržba znovupoužitelných Skills.
 
-- A relevant domain-specialist Skill, when available in the active environment.
-- HLUBOKÝ VÝZKUMNÍK — use when this specialist is installed and available.
-- SKILL ARCHITECT — use when this specialist is installed and available.
-- SOFTWARE ENGINEERING SPECIALIST — for websites, apps, APIs, databases, coding, debugging, code review, and software testing.
-- INDEPENDENT QUALITY ASSURANCE SPECIALIST — for independent acceptance review and evidence-based verification.
+## Dvě základní podpůrné utility
 
-The first-party specialist index is [references/specialist-registry.json](../../references/specialist-registry.json). It describes packaged Skills and tool families; it does not grant external access or credentials.
+- **Host Workspace Operator** — používá nástroje hostitele pro práci se soubory a repozitáři, pokud jsou dostupné a autorizované.
+- **Sandbox Python Executor** — provádí deterministické lokální výpočty a validaci souborů, pokud je dostupný hostitelský Python.
 
-## Automation-first approach
+Podpůrné utility jsou v `references/specialist-registry.json` vedeny odděleně. Nejsou pracovními specialisty a samy neudělují přístup k souborům, shellu, Pythonu ani nezakládají závislost na MCP.
 
-Before assigning manual work to the user, inspect the tools and integrations already available. Prefer existing authorized connections and automate safe, repeatable steps end to end. Build a new integration only when its time savings and reliability justify setup and maintenance costs. Preserve least privilege, approval gates, auditability, and honest reporting of what is or is not automated.
+## Směrování a ověřování
 
-## Important limitations
+- Před výběrem pracovníka načti registr specialistů.
+- Předávej úkol pouze nejmenší potřebné sadě specialistů.
+- Podpůrné utility používej jen tehdy, když host poskytuje odpovídající schopnost.
+- Udržuj jasné vlastnictví úkolů, závislosti a akceptační kritéria.
+- Výstupy ověřuj nezávisle; neoznačuj nespouštěné testy jako úspěšné.
+- Zachovávej uživatelské změny a vyžaduj schválení destruktivních, placených, produkčních nebo nevratných kroků.
 
-This Skill coordinates instructions; it does not grant account access, tool availability, background execution, credentials, or approval to spend money or change production systems. Actual capabilities depend on the AI platform, connected tools, access rights, and the user's permissions.
+## Obsah balíčku
 
-A task is complete only when its acceptance criteria and relevant verification have actually been satisfied. Platform activation and functional compatibility must be tested separately.
+- `SKILL.md` — primární anglické instrukce orchestrátoru.
+- `references/specialist-registry.json` — pět specialistů a dvě nepředávané podpůrné utility.
+- `translations/cs/` — české instrukce a dokumentace.
 
-## Contents
+## Kompatibilita
 
-- `SKILL.md` — orchestration workflow and safety boundaries.
-- `README.md` — purpose, usage, and limitations.
-- `CHANGELOG.md` — version history.
-- `references/specialist-registry.json` — first-party specialist metadata.
+Přenositelné Markdown instrukce ve stylu Agent Skills. Skutečná dostupnost nástrojů a aktivace závisí na hostitelské platformě a musí být ověřena samostatně.
 
-## Compatibility
+## Stav kvality
 
-Portable Markdown source. Import, recognition, activation, and functional behavior have not yet been tested in a target AI platform.
+**PASS WITH LIMITATIONS — pouze kontroly na úrovni repozitáře.** Struktura registru a odkazy balíčku jsou udržovány v tomto repozitáři. Funkční směrování, předávání úkolů specialistům a detekce hostitelských schopností vyžadují testování v cílové platformě.

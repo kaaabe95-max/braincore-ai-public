@@ -1,7 +1,7 @@
 # SKILL ARCHITECT
 
 - **Identifier:** `skill-architect`
-- **Version:** `1.3.0`
+- **Version:** `1.3.1`
 - **Status:** English primary version; repository-validated; target-platform functional testing not yet verified
 - **Category:** Skill design, governance, and quality engineering
 
@@ -47,6 +47,6 @@ Portable Markdown instructions with Agent Skills-style metadata. Platform-specif
 - [SKILL.md](./SKILL.md)
 - [CHANGELOG.md](./CHANGELOG.md)
 - [Functional scenarios](./tests/skill-architect-scenarios.md)
-- [Bundled standard](./references/CENTRAL-AI-HUB-STANDARD.md)
+- [Bundled standard](./references/BRAINCORE-AI-STANDARD.md)
 - [Quality checklist](./references/QUALITY-CHECKLIST.md)
 - [Skill template](./references/SKILL-TEMPLATE.md)

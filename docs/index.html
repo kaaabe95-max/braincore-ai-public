@@ -3,39 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BRAINCORE AI: a modular assistant package for research, software engineering, project orchestration, and quality assurance.">
-  <title>BRAINCORE AI</title>
+  <meta name="description" content="BRAINCORE AI coordinates multi-step work through an Orchestrator, seven specialist Skills, and two host-native support utilities.">
+  <meta name="theme-color" content="#0B1220">
+  <title>BRAINCORE AI | Workflow Orchestration</title>
   <style>
-    :root{color-scheme:dark;--bg:#08121d;--panel:#102334;--ink:#eef7fb;--muted:#a9bfca;--accent:#32d4df}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#123b4b 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
-    main{max-width:920px;margin:auto;padding:64px 24px 80px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
-    h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.02;margin:.25em 0}h2{margin-top:2.2em;font-size:1.45rem}
-    p,li{color:var(--muted)}.lead{font-size:1.2rem;max-width:720px}.panel{background:var(--panel);border:1px solid #244357;border-radius:18px;padding:22px;margin:26px 0}
-    a{color:var(--accent)}.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px}.status{display:inline-block;border:1px solid #8a6c38;color:#ffd88a;padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
-    footer{margin-top:60px;border-top:1px solid #244357;padding-top:20px;font-size:.9rem;color:var(--muted)}
+    :root {
+      color-scheme: dark;
+      --bg: #0B1220;
+      --surface: #111D30;
+      --surface-2: #17263B;
+      --line: #2A3D57;
+      --text: #F3F8FC;
+      --muted: #AFC0D2;
+      --cyan: #20D6E3;
+      --violet: #9A7BFF;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 85% 0%, rgba(32,214,227,.11), transparent 34rem), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: #8FEAF0; text-underline-offset: .2em; }
+    a:hover { color: white; }
+    .wrap { width: min(var(--max), calc(100% - 2.5rem)); margin: 0 auto; }
+    header { padding: 2rem 0 1.5rem; border-bottom: 1px solid rgba(175,192,210,.16); }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: block; width: min(390px, 100%); height: auto; }
+    .version { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .8rem; color: var(--muted); font-size: .85rem; }
+    .hero { padding: 4.5rem 0 3.2rem; max-width: 850px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 700; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -.045em; margin: .8rem 0 1.2rem; }
+    .lead { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 760px; }
+    .hero-note { display: flex; gap: .75rem; align-items: flex-start; margin-top: 1.6rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: .8rem; background: rgba(17,29,48,.8); color: var(--muted); }
+    .hero-note strong { color: var(--text); }
+    section { padding: 2.5rem 0; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 .45rem; letter-spacing: -.025em; }
+    .section-lead { color: var(--muted); margin: 0 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card { border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; background: linear-gradient(160deg, rgba(23,38,59,.95), rgba(17,29,48,.95)); min-height: 170px; }
+    .card.utility { border-color: rgba(154,123,255,.55); }
+    .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: .65rem; }
+    .utility .tag { color: #C0ADFF; }
+    h3 { margin: 0 0 .45rem; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .callout { margin-top: 1rem; padding: 1.2rem 1.35rem; background: rgba(17,29,48,.72); border: 1px solid var(--line); border-radius: 1rem; color: var(--muted); }
+    .callout strong { color: var(--text); }
+    .links { display: flex; flex-wrap: wrap; gap: 1.2rem; padding: 1.4rem 0 2.4rem; }
+    footer { border-top: 1px solid rgba(175,192,210,.16); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .wrap { width: min(100% - 1.4rem, var(--max)); } .grid { grid-template-columns: 1fr; } .hero { padding-top: 3rem; } .brand { width: min(320px, 100%); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
-<body><main>
-  <div class="eyebrow">Independent AI assistant project · Version 0.3.12</div>
-  <h1>BRAINCORE AI</h1>
-  <p class="lead">One coordinating assistant package. Six focused Skills. A practical workflow for research, engineering, quality assurance, and building reusable AI capabilities.</p>
-  <p><span class="status">PUBLIC RELEASE IN PREPARATION</span></p>
-  <section class="panel">
-    <strong>What it includes</strong>
-    <ul>
-      <li>Autonomous Work Orchestrator</li><li>Deep Researcher</li><li>Software Engineering Specialist</li>
-      <li>Independent Quality Assurance Specialist</li><li>Plugin Engineering and Assurance</li><li>Skill Architect</li>
-    </ul>
-  </section>
-  <h2>What BRAINCORE AI does</h2>
-  <p>BRAINCORE AI supplies structured instructions and reference material that help an AI assistant coordinate multi-step work, conduct evidence-led research, build and review software, check quality, and design reusable Skills. It is designed to work with the tools actually made available by its host platform.</p>
-  <h2>What it does not do</h2>
-  <p>The package is not a standalone AI model or hosted service. It does not provide API credits, an MCP server, permanent background execution, or unrestricted access to a user's account, files, contacts, device, or complete chat history. Skills do not grant permissions. Features such as voice identification or automatic recognition of friends are not claimed as supported capabilities.</p>
-  <h2>Release status</h2>
-  <p>This public repository is a separate preparation copy. The original private plugin is being preserved. BRAINCORE AI has not yet been submitted to or approved for the ChatGPT Plugin Directory. Directory availability depends on the platform's review and publication process.</p>
-  <nav class="links" aria-label="Project information">
-    <a href="privacy.html">Privacy notice</a><a href="terms.html">Terms of use</a><a href="support.html">Support</a>
-    <a href="https://github.com/kaaabe95-max/braincore-ai-public">Source repository</a>
-  </nav>
-  <footer>BRAINCORE AI is an independent project and is not affiliated with or endorsed by OpenAI. ChatGPT and OpenAI are trademarks of their respective owner.</footer>
-</main></body></html>
+<body>
+  <header>
+    <div class="wrap top">
+      <a href="./" aria-label="BRAINCORE AI home"><img class="brand" src="assets/logo-dark.svg" alt="BRAINCORE AI, workflow orchestration"></a>
+      <span class="version">Public candidate · v0.3.13</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">One coordinator · seven specialists · two utilities</div>
+      <h1>Complex work, coordinated. Results, independently checked.</h1>
+      <p class="lead">BRAINCORE AI turns a goal into a bounded plan, routes work to focused specialist Skills, and checks the deliverables before reporting completion.</p>
+      <div class="hero-note"><span aria-hidden="true">◆</span><div><strong>Honest capability boundary.</strong> This is a Skills-only package. It does not provide a hosted backend, model access, API credits, persistent background execution, or an MCP server. Actual tools and permissions depend on the host platform.</div></div>
+    </div>
+
+    <section aria-labelledby="team-title">
+      <h2 id="team-title">The Skill team</h2>
+      <p class="section-lead">A coordinator delegates to seven specialists, with two support utilities for host-native work.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="tag">Coordinator</div>
+          <h3>Autonomous Work Orchestrator</h3>
+          <p>Breaks down goals, selects the smallest sufficient team, coordinates handoffs, and verifies the final result.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Specialist 01</div>
+          <h3>Deep Researcher</h3>
+          <p>Researches complex questions, compares sources, and produces evidence-backed findings.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Specialist 02</div>
+          <h3>Software Engineering</h3>
+          <p>Designs, builds, debugs, and improves software and repository workflows.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Specialist 03</div>
+          <h3>Independent QA</h3>
+          <p>Tests assumptions and deliverables independently, including negative and edge cases.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Specialist 04</div>
+          <h3>Plugin Engineering and Assurance</h3>
+          <p>Reviews plugin architecture, permissions, privacy, compatibility, packaging, and release readiness.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Specialist 05</div>
+          <h3>Skill Architect</h3>
+          <p>Designs and maintains reusable Skills with clear scope, tests, versioning, and documentation.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Specialist 06</div>
+          <h3>AI Security &amp; Privacy Auditor</h3>
+          <p>Reviews prompt injection, tool permissions, secret exposure, data handling, and privacy risks.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Specialist 07</div>
+          <h3>MCP Integration Engineering</h3>
+          <p>Designs secure MCP servers and clients, tool schemas, authentication, authorization, and integration tests.</p>
+        </article>
+        <article class="card utility">
+          <div class="tag">Support utility</div>
+          <h3>Host Workspace Operator</h3>
+          <p>Uses host-provided file and repository capabilities only when the current environment exposes and authorizes them.</p>
+        </article>
+        <article class="card utility">
+          <div class="tag">Support utility</div>
+          <h3>Sandbox Python Executor</h3>
+          <p>Performs deterministic calculations, archive inspection, hashing, and file validation when host-native Python is available.</p>
+        </article>
+      </div>
+      <div class="callout"><strong>Support utilities are not workers.</strong> They do not grant file access, shell/Python permissions, or any new connector. They use only capabilities already exposed by the host.</div>
+    </section>
+
+    <section aria-labelledby="status-title">
+      <h2 id="status-title">Release status</h2>
+      <p class="section-lead">This public repository is a preparation candidate. It has not been submitted to a plugin directory. Publisher identity, license selection, third-party rights review, and target-host acceptance tests remain release gates.</p>
+      <div class="links">
+        <a href="privacy.html">Privacy notice</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/kaaabe95-max/braincore-ai-public">Source repository</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">BRAINCORE AI · Public release preparation candidate · English default · Czech translations included in the Skill package.</div>
+  </footer>
+</body>
+</html>

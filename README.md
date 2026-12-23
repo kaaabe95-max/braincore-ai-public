@@ -1,49 +1,40 @@
 # BRAINCORE AI
 
-**Public release preparation repository**  
-**Status: PREPARATION ONLY · NOT YET SUBMITTED TO THE CHATGPT DIRECTORY**
+**Version:** 0.3.13  
+**Status:** public release preparation candidate, not submitted  
+**Target pricing:** Free, pending final directory-portal configuration
 
-BRAINCORE AI is a modular assistant package built around one coordinating Skill and five specialist Skills:
+BRAINCORE AI coordinates multi-step project work through one Orchestrator, seven specialist Skills, and two baseline support utilities. It plans work, routes tasks to specialists, inspects evidence, and verifies deliverables before reporting completion.
 
-1. Autonomous Work Orchestrator
-2. Deep Researcher
-3. Software Engineering Specialist
-4. Independent Quality Assurance Specialist
-5. Plugin Engineering and Assurance
-6. Skill Architect
+This is a separate public preparation repository. The existing private version is preserved separately and is not modified here.
 
-The package provides instructions and reference material for an AI assistant. It does **not** itself provide a model, API credits, a hosted backend, an MCP server, persistent background execution, or unrestricted access to a user's ChatGPT history, contacts, files, devices, or accounts. Actual capabilities depend on the host platform, connected tools, permissions, and the current conversation context.
+## Packaged Skills
 
-## Public-release status
+### Coordinator
+- **Autonomous Work Orchestrator** — plans bounded work, selects specialists, coordinates handoffs, and verifies results.
 
-This repository is a separate public-facing preparation copy. The original private BRAINCORE AI plugin (version 0.3.11) is intentionally kept separate and must not be overwritten.
+### Seven specialists
+1. **Deep Researcher** — evidence-led research and source comparison.
+2. **Software Engineering Specialist** — architecture, implementation, debugging, and repository workflows.
+3. **Independent QA Specialist** — testing, risk analysis, and acceptance verification.
+4. **Plugin Engineering and Assurance** — plugin architecture, permissions, privacy, compatibility, packaging, and release readiness.
+5. **Skill Architect** — design, validation, versioning, and maintenance of reusable Skills.
+6. **AI Security & Privacy Auditor** — threat modeling, prompt-injection review, secret exposure, privacy, and security verification.
+7. **MCP Integration Engineering** — MCP server/client architecture, schemas, transports, authentication, authorization, and integration testing.
 
-The public copy is not approved, listed, or available in the ChatGPT Plugin Directory at this time. Publication requires package review, platform validation, publisher verification, and completion of the applicable submission process.
+### Two baseline support utilities
+- **Host Workspace Operator** — uses host-provided workspace capabilities only when available and authorized.
+- **Sandbox Python Executor** — performs deterministic local computation only when host-native Python is available.
 
-## Documentation
+The two utilities are not worker specialists. Their upstream instructions are preserved with provenance; redistribution rights remain a release gate.
 
-- [Project overview](docs/index.html)
-- [Privacy notice](docs/privacy.html)
-- [Terms of use](docs/terms.html)
-- [Support](docs/support.html)
-- [Release-readiness checklist](RELEASE-CHECKLIST.md)
+## Product boundaries
+This is a Skills-only package. It does not include a hosted backend, model access, API credits, a background agent, a deployed MCP server, or unrestricted access to user accounts/files. Actual capabilities depend on the host, connected tools, permissions, and conversation context.
 
-## Important limitations
+## Package formats
+- `plugin.json` is the Agent Plugin manifest.
+- `.codex-plugin/plugin.json` is the Codex Plugin manifest.
+- CI builds separate archives, each with exactly one manifest.
 
-- Skills are operating instructions, not additional permissions or guaranteed tools.
-- The package cannot independently read all past chats or continuously monitor conversations.
-- Voice identification or recognition of people is not included as a verified capability in this release.
-- Never provide passwords, API keys, recovery codes, or other secrets in chat or in repository files.
-- Consequential actions such as purchases, production deployments, destructive changes, and public releases require the appropriate user authorization.
-
-## Contact and support
-
-For project questions or bug reports, use the repository's [Issues](https://github.com/kaaabe95-max/braincore-ai-public/issues) page. Do not include personal data, credentials, or private conversation content in an issue.
-
-## Publisher and affiliation
-
-BRAINCORE AI is an independent project. It is not an official OpenAI product and is not endorsed by OpenAI. ChatGPT and OpenAI are referenced only to describe intended compatibility and distribution context.
-
-## License
-
-No open-source license has been selected yet. Until a license is added, no permission to reuse, modify, or redistribute this repository should be inferred beyond rights granted by applicable law.
+## Release gates
+Publisher identity, package license, upstream redistribution rights, official Linux package review, target-host functional tests, independent privacy/security review, and final portal configuration remain pending. No marketplace submission or publication is authorized by this repository.

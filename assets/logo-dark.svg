@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">BRAINCORE AI</title>
+<desc id="desc">BRAINCORE AI workflow orchestration brand lockup for dark surfaces.</desc>
+<g transform="translate(18 0) scale(.625)">
+<rect width="512" height="512" rx="104" fill="#14233A" stroke="#28425E" stroke-width="8"/>
+<g transform="translate(0 0)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M256 74 V438" fill="none" stroke="#20D6E3" stroke-width="24"/>
+  <path d="M256 142 H360" fill="none" stroke="#20D6E3" stroke-width="20"/>
+  <path d="M256 256 H152" fill="none" stroke="#9A7BFF" stroke-width="20"/>
+  <path d="M256 370 H360" fill="none" stroke="#20D6E3" stroke-width="20"/>
+  <rect x="352" y="98" width="112" height="88" rx="22" fill="#1A2B43" stroke="#20D6E3" stroke-width="9"/>
+  <rect x="48" y="212" width="112" height="88" rx="22" fill="#24213F" stroke="#9A7BFF" stroke-width="9"/>
+  <rect x="352" y="326" width="112" height="88" rx="22" fill="#1A2B43" stroke="#20D6E3" stroke-width="9"/>
+  <path d="M376 128 H438 M376 152 H420" stroke="#9DECF2" stroke-width="8" fill="none"/>
+  <path d="M72 242 H134 M72 266 H116" stroke="#C9BCFF" stroke-width="8" fill="none"/>
+  <path d="M376 356 H438 M376 380 H420" stroke="#9DECF2" stroke-width="8" fill="none"/>
+  <path d="M256 226 L286 256 L256 286 L226 256 Z" fill="#F2FBFF" stroke="#0B1220" stroke-width="8"/>
+</g>
+</g>
+<text x="365" y="151" fill="#F4FAFF" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="750" letter-spacing="2">BRAINCORE AI</text>
+<text x="369" y="205" fill="#AFC6DB" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="5">WORKFLOW ORCHESTRATION</text>
+</svg>

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_version": "1.4.0",
+  "registry_version": "1.5.0",
   "purpose": "First-party specialist discovery metadata for BRAINCORE AI Core. The registry describes packaged Skills; it does not grant tools, permissions, credentials, or service access.",
   "selection_policy": {
     "match_task_intent": true,
@@ -201,6 +201,64 @@
         "never claim unperformed runtime or platform tests"
       ],
       "fallback": "If plugin-specific runtime or host testing is unavailable, perform read-only package analysis and static checks where possible; mark runtime compatibility NOT VERIFIED.",
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    },
+    {
+      "id": "ai-security-privacy-auditor",
+      "name": "AI Security & Privacy Auditor",
+      "version": "1.0.0",
+      "package": "../../ai-security-privacy-auditor/SKILL.md",
+      "role": "Audits AI systems, tools, integrations, packages, secrets, privacy, and trust boundaries with evidence-led findings and verification.",
+      "triggers": [
+        "AI security audit",
+        "prompt injection review",
+        "secret exposure review",
+        "privacy audit",
+        "threat modeling"
+      ],
+      "tool_families": [
+        "read-only repository and file access",
+        "available security scanners",
+        "official security documentation",
+        "test outputs"
+      ],
+      "tool_policy": "Use only authorized tools; redact secret evidence and distinguish static checks from runtime testing.",
+      "safety": [
+        "read-only by default",
+        "never print secret values",
+        "least privilege and data minimization",
+        "no unauthorized testing",
+        "no certification claims"
+      ],
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    },
+    {
+      "id": "mcp-integration-engineering",
+      "name": "MCP Integration Engineering",
+      "version": "1.0.0",
+      "package": "../../mcp-integration-engineering/SKILL.md",
+      "role": "Designs, implements, reviews, and tests secure MCP servers and client integrations, schemas, transports, authentication, authorization, and operations.",
+      "triggers": [
+        "MCP server or client",
+        "MCP connector integration",
+        "MCP tool schema design",
+        "MCP transport debugging",
+        "MCP security review"
+      ],
+      "tool_families": [
+        "repository and file access",
+        "official MCP documentation",
+        "available code and test runners"
+      ],
+      "tool_policy": "Verify current host/protocol support and actual connected tools; do not assume an MCP server exists or is deployed.",
+      "safety": [
+        "least privilege and server-side authorization",
+        "never expose credentials",
+        "no production or paid test without approval",
+        "no claim of live MCP service unless verified"
+      ],
       "routing_role": "worker-specialist",
       "dispatchable": true
     }

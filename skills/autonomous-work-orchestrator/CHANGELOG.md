@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.6.0] - 2026-12-23
+
+### Added
+- AI Security & Privacy Auditor as a dispatchable first-party specialist.
+- MCP Integration Engineering as a dispatchable first-party specialist.
+- Explicit security and MCP specialist boundaries and routing guidance.
+
+### Changed
+- Expanded the first-party worker catalog from five to seven specialists.
+- Updated the registry to version 1.5.0.
+
 ## [1.5.0] - 2026-12-22
 
 ### Added

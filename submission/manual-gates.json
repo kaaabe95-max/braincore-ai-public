@@ -1,5 +1,5 @@
 {
-  "version": "0.3.12",
+  "version": "0.3.13",
   "publisher_identity_verified": false,
   "license_selected": false,
   "upstream_redistribution_approved": false,
@@ -8,5 +8,5 @@
   "pricing_configured": false,
   "target_pricing": "free",
   "private_version_preserved": true,
-  "notes": "Free pricing is the intended model, but directory portal configuration and submission authorization remain pending."
+  "notes": "Free pricing is the intended model. Publisher identity, package licensing, upstream redistribution rights, target-host tests, final portal configuration, and submission authorization remain pending."
 }

@@ -1,46 +1,27 @@
 # BRAINCORE AI Test Plan
 
-**Target version:** 0.3.12
-**Package shape:** Skills-only; one coordinator, five specialists, two support utilities
-**Current status:** custom repository/package validation PASS; official review limited by Windows runtime; target-host tests NOT RUN
+**Target version:** 0.3.13  
+**Package shape:** one coordinator, seven first-party specialists, two support utilities  
+**Current status:** awaiting CI execution for this commit; target-host tests NOT RUN.
 
 ## Automated repository checks
+- [ ] Agent and Codex manifests align on identity, version, and listing metadata.
+- [ ] Ten Skill directories contain metadata, documentation, and Czech translation.
+- [ ] Registry contains one non-dispatchable coordinator, seven dispatchable specialists, and two non-dispatchable support utilities.
+- [ ] Every registry package path resolves.
+- [ ] Relative Markdown and HTML links resolve.
+- [ ] Secret-pattern scan and regression tests pass.
+- [ ] Legacy-branding and SVG safety checks pass.
+- [ ] Agent and Codex archives each contain exactly one manifest and pass fresh-extraction verification.
 
-- [x] Both manifests parse and align on identity, version, and listing metadata.
-- [x] Eight Skill directories contain primary metadata, documentation, and Czech translation.
-- [x] Relative Markdown and HTML links resolve within the package.
-- [x] Secret-pattern and legacy-branding scans pass.
-- [x] SVG assets pass structural and safety checks.
-- [x] Agent and Codex archives are built separately, each with exactly one manifest.
-- [x] Both archives pass custom fresh-extraction verification.
-- [x] Directory listing pack reports listing_ready with no missing fields.
-
-Archive hashes and sizes are recorded in submission/artifact-manifest.json.
-
-## Official tooling limitation
-
-The Plugin Autopilot reviewer evaluation suite passed 7/7 cases. Full package review and official archive verification could not complete on the current Windows Python runtime because the bundled validator requires POSIX directory file-descriptor enumeration. This safety check was not bypassed. Run the official review on a compatible Linux host before submission.
+## Security scan scope
+The scanner checks the current working tree for common provider token formats, private-key headers, AWS access-key identifiers, and quoted credential assignments. It excludes Git internals, generated archives, and binary assets. It does not inspect Git history, repository settings, GitHub Actions secrets, or external systems. A clean static scan is not proof that no secrets exist.
 
 ## Functional acceptance
-
-See SUBMISSION-TEST-CASES.md for seven positive, four negative, and three edge cases.
-
-Target-host testing must verify:
-- Orchestrator selection and specialist handoff.
-- Independent QA behavior and truthful completion reporting.
-- Host Workspace Operator respects host-exposed permissions and workspace boundaries.
-- Sandbox Python Executor runs only when Python is actually available.
-- Read-only mode, permission denial, and unavailable tools fail safely.
-- No claims of persistent background execution, MCP, hosted backend, or unrestricted access.
+Target-host tests must verify Orchestrator handoff across seven specialists, AI Security Auditor prompt-injection/secret handling, MCP specialist capability honesty, Independent QA, host-workspace boundaries, Python availability, permission denial, and truthful non-claims about background execution or deployed infrastructure.
 
 ## Evidence requirements
-
-For every executed check, record the exact host/runtime, version, command or prompt, exit status, key output, and limitations. A test is PASS only after execution. Planned scenarios remain NOT RUN.
+For every executed check, record runtime/version, command or prompt, exit status, key output, and limitations. A test is PASS only after execution.
 
 ## Current limitations
-
-- Functional tests in the target ChatGPT/Codex host have not been executed.
-- Publisher/developer identity is not independently verified.
-- Package/repository license is not selected.
-- Redistribution rights for upstream support Skills require explicit legal review.
-- Final directory portal metadata and pricing have not been configured.
+Target-host tests, publisher identity verification, license selection, upstream redistribution rights, official package review, and final portal configuration remain pending.

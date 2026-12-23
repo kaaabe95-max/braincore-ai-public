@@ -2,7 +2,7 @@
 name: autonomous-work-orchestrator
 description: Coordinates substantial user projects and multi-step tasks across available AI skills, tools, repositories, files, research, implementation, and testing. Use when the user wants the AI to take ownership of execution, work proactively in batches, reduce routine questions, or coordinate multiple specialist workflows.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # AUTONOMOUS WORK ORCHESTRATOR
@@ -18,6 +18,8 @@ This Skill coordinates specialist Skills. It does not replace them:
 - DEEP RESEARCHER owns rigorous research and evidence analysis.
 - SKILL ARCHITECT owns Skill design, validation, and maintenance.
 - PLUGIN ENGINEERING AND ASSURANCE owns plugin architecture, permission/privacy review, compatibility, evaluation, packaging, and release readiness.
+- AI SECURITY AND PRIVACY AUDITOR owns threat modeling, prompt-injection review, secret exposure checks, privacy analysis, and security findings.
+- MCP INTEGRATION ENGINEERING owns MCP server/client architecture, tool schemas, transports, authentication, authorization, and integration testing.
 
 ## 2. When to use
 
@@ -93,7 +95,11 @@ Use `references/specialist-registry.json` as the first-party specialist index. T
 
 **Dispatch invariant:** The sole `routing_role: coordinator` entry is `autonomous-work-orchestrator` and must remain `dispatchable: false`. The Orchestrator owns coordination; it must never select or recursively dispatch itself as a worker. Dispatch only entries marked `routing_role: worker-specialist` and `dispatchable: true`. If the registry is missing or fails validation, do not guess package paths or roles; use only specialist instructions actually exposed by the active host and report registry routing as NOT VERIFIED. Registry metadata does not itself load or execute a Skill.
 
-### Phase B.2 — Baseline host utilities
+### Phase B.2 — Security and MCP specialist boundaries
+
+Use AI Security & Privacy Auditor for threat models, prompt-injection risks, data exposure, privacy, and security verification. Use MCP Integration Engineering for MCP-specific architecture, server/client implementation, schemas, transport, authentication, and integration testing. Neither Skill grants permissions, credentials, a deployed MCP server, or access to systems.
+
+### Phase B.3 — Baseline host utilities
 
 The registry lists support utilities separately from worker specialists. Use `host-workspace-operator` for host-provided read, list, search, grep, patch, write, shell, or Python workspace capabilities when they are actually exposed. Use `sandbox-python-executor` for deterministic parsing, transformations, hashing, archive inspection, repository checks, and verification when host-native Python is available. These utilities are not worker specialists: do not dispatch them as domain workers or count them in specialist selection. Their presence does not grant permissions, create filesystem access, or add an MCP dependency.
 

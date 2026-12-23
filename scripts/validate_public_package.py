@@ -18,6 +18,8 @@ EXPECTED_SKILLS = {
     "sandbox-python-executor",
     "skill-architect",
     "software-engineering",
+    "ai-security-privacy-auditor",
+    "mcp-integration-engineering",
 }
 UPSTREAM_UNVERSIONED = {"host-workspace-operator", "sandbox-python-executor"}
 PACKAGE_ROOT_FILES = {
@@ -214,8 +216,8 @@ def validate(root: Path, target: str, listing_path: Path | None) -> dict:
 
     if manifest.get("name") != "braincore-ai":
         fail(errors, "Manifest name must be braincore-ai.")
-    if manifest.get("version") != "0.3.12":
-        fail(errors, "Manifest version must be 0.3.12 for this release candidate.")
+    if manifest.get("version") != "0.3.13":
+        fail(errors, "Manifest version must be 0.3.13 for this release candidate.")
     if not isinstance(manifest.get("description"), str) or not manifest["description"].strip():
         fail(errors, "Top-level manifest description is required.")
 
@@ -307,6 +309,34 @@ def validate(root: Path, target: str, listing_path: Path | None) -> dict:
                     fail(errors, f"{translated}: do not invent an upstream version.")
             except Exception as exc:
                 fail(errors, str(exc))
+
+    registry_path = skills_dir / "autonomous-work-orchestrator" / "references" / "specialist-registry.json"
+    if registry_path.is_file():
+        try:
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            specialists = registry.get("specialists", [])
+            support = registry.get("support_skills", [])
+            coordinators = [item for item in specialists if item.get("routing_role") == "coordinator"]
+            workers = [item for item in specialists if item.get("routing_role") == "worker-specialist" and item.get("dispatchable") is True]
+            expected_workers = EXPECTED_SKILLS - UPSTREAM_UNVERSIONED - {"autonomous-work-orchestrator"}
+            if len(coordinators) != 1 or coordinators[0].get("id") != "autonomous-work-orchestrator" or coordinators[0].get("dispatchable") is not False:
+                fail(errors, "Registry must contain exactly one non-dispatchable Orchestrator coordinator.")
+            if {item.get("id") for item in workers} != expected_workers:
+                fail(errors, "Registry dispatchable specialist set does not match packaged first-party specialists.")
+            if {item.get("id") for item in support} != UPSTREAM_UNVERSIONED or any(item.get("dispatchable") is not False for item in support):
+                fail(errors, "Registry support utilities must match the two non-dispatchable upstream utilities.")
+            for item in specialists + support:
+                package = item.get("package")
+                if not package:
+                    fail(errors, f"Registry entry {item.get('id')} has no package path.")
+                    continue
+                target_path = (registry_path.parent / package).resolve()
+                if not target_path.is_file():
+                    fail(errors, f"Registry package path does not resolve: {item.get('id')} -> {package}")
+        except Exception as exc:
+            fail(errors, f"Invalid specialist registry: {exc}")
+    else:
+        fail(errors, "Missing specialist registry.")
 
     files = package_files(root)
     check_links(root, files, errors)

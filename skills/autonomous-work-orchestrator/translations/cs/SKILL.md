@@ -2,7 +2,7 @@
 name: autonomous-work-orchestrator
 description: Koordinuje rozsáhlé projekty a vícekrokové úkoly napříč dostupnými AI Skills, nástroji, repozitáři, soubory, výzkumem, implementací a testováním. Použij, když chce uživatel převzít odpovědnost za realizaci, pracovat proaktivně v dávkách, omezit rutinní dotazy nebo koordinovat více odborných postupů.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # AUTONOMOUS WORK ORCHESTRATOR — AUTONOMNÍ KOORDINÁTOR PRÁCE

@@ -1,3 +1,10 @@
+# Změny
+
+## [1.6.0] - 2026-12-23
+- Přidán specialista AI Security & Privacy Auditor.
+- Přidán specialista MCP Integration Engineering.
+- Rozšířeno směrování a bezpečnostní hranice orchestrace.
+
 # Historie změn
 
 ## [1.5.0] - 2026-12-22

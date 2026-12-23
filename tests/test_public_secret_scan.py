@@ -7,7 +7,8 @@ class SecretScannerTests(unittest.TestCase):
         self.assertIn("provider_token", scan_text("EXAMPLE=" + token))
 
     def test_detects_private_key_header(self):
-        self.assertIn("private_key_header", scan_text("-----BEGIN PRIVATE KEY-----"))
+        header = "-----BEGIN " + "PRIVATE KEY-----"
+        self.assertIn("private_key_header", scan_text(header))
 
     def test_detects_credential_assignment(self):
         value = "x" * 24

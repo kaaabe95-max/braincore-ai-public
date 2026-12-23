@@ -20,6 +20,7 @@ This Skill coordinates specialist Skills. It does not replace them:
 - PLUGIN ENGINEERING AND ASSURANCE owns plugin architecture, permission/privacy review, compatibility, evaluation, packaging, and release readiness.
 - AI SECURITY AND PRIVACY AUDITOR owns threat modeling, prompt-injection review, secret exposure checks, privacy analysis, and security findings.
 - MCP INTEGRATION ENGINEERING owns MCP server/client architecture, tool schemas, transports, authentication, authorization, and integration testing.
+- MULTIMODAL CONTENT STUDIO owns image/video/audio/speech generation, transcription, scripts, storyboards, provider discovery, and generation cost/rights checks.
 
 ## 2. When to use
 

@@ -1,6 +1,6 @@
 # BRAINCORE AI Unified Plugin Architecture
 
-**Target:** one installable BRAINCORE AI plugin, not eight separately installed products.
+**Target:** one installable BRAINCORE AI plugin, not separately installed products.
 **Version target:** 0.4.0
 **Status:** architecture and packaging baseline in progress. No remote MCP endpoint is deployed.
 
@@ -14,7 +14,7 @@ The host model remains responsible for interpreting the conversation and selecti
 
 1. **One plugin manifest and one listing.** The root manifest identifies BRAINCORE AI. The package includes the Orchestrator and first-party specialists under one skills directory.
 2. **Orchestrator control plane.** autonomous-work-orchestrator owns task intake, work plan, specialist selection, dependency ordering, approvals, and final acceptance.
-3. **Specialist workers.** Research, Software Engineering, Independent QA, Plugin Engineering & Assurance, Skill Architect, AI Security & Privacy Auditor, and MCP Integration Engineering. Specialists return bounded findings or deliverables to the Orchestrator.
+3. **Specialist workers.** Research, Software Engineering, Independent QA, Plugin Engineering & Assurance, Skill Architect, AI Security & Privacy Auditor, MCP Integration Engineering, and Multimodal Content Studio. The media specialist handles image/video/audio/speech generation, transcription, scripts, and storyboards through user-authorized provider adapters. Specialists return bounded findings or deliverables to the Orchestrator.
 4. **MCP runtime.** A future remote MCP service exposes only the narrow tools needed for project status, task plans, progress events, specialist catalog discovery, and user-approved integrations. It does not pretend to execute Skills itself.
 5. **Progress surface.** The plugin should expose a compact task board with current phase, selected specialists, completed/blocked items, verification evidence, and next action. The UI must not imply background execution when no durable job is running.
 6. **Persistence.** Task state must be stored per authenticated user/workspace, with ownership checks and retention controls. No shared in-memory global task store for a public multi-user service.
@@ -57,6 +57,6 @@ No tool may execute a payment, deployment, merge, deletion, credential change, o
 
 - No claim of always-on background work unless a durable scheduler/worker exists.
 - No unrestricted computer or account access.
-- No automatic purchases, paid API usage, production deployments, merges, or destructive operations.
+- No automatic purchases, paid API usage, production deployments, merges, or destructive operations. Billable media generation requires a preflight estimate and explicit user approval.
 - No use of third-party Skills without verified redistribution rights.
 - No change to the separate private BRAINCORE AI repository.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registry_version": "1.5.0",
+  "registry_version": "1.6.0",
   "purpose": "First-party specialist discovery metadata for BRAINCORE AI Core. The registry describes packaged Skills; it does not grant tools, permissions, credentials, or service access.",
   "selection_policy": {
     "match_task_intent": true,
@@ -259,6 +259,40 @@
         "no production or paid test without approval",
         "no claim of live MCP service unless verified"
       ],
+      "routing_role": "worker-specialist",
+      "dispatchable": true
+    },
+    {
+      "id": "multimodal-content-studio",
+      "name": "Multimodal Content Studio",
+      "version": "1.0.0",
+      "package": "../../multimodal-content-studio/SKILL.md",
+      "role": "Creates and edits images, generates video, synthesizes speech and audio, transcribes audio, and prepares scripts, captions, prompts, and storyboards through available user-authorized model providers.",
+      "triggers": [
+        "generate or edit an image",
+        "create a video or animate an image",
+        "text to speech or voiceover",
+        "generate audio or sound effects",
+        "transcribe audio or create subtitles",
+        "write a media script, storyboard, caption, or generation prompt"
+      ],
+      "tool_families": [
+        "available image generation tools",
+        "available video generation tools",
+        "available audio and text-to-speech tools",
+        "available speech-to-text tools",
+        "available text models",
+        "connected provider model catalogs and job polling"
+      ],
+      "tool_policy": "Discover provider tools, model IDs, prices, terms, and account access at runtime. Never assume a developer connector or billing account is available to customers. Require explicit approval for billable generation.",
+      "safety": [
+        "per-user credentials and least privilege",
+        "preflight cost estimate and consent",
+        "verify commercial terms and output rights",
+        "no voice or likeness cloning without rights and explicit consent",
+        "no secret embedding or silent retries"
+      ],
+      "fallback": "If no media provider is connected, prepare prompts, scripts, and storyboards only, and state that no media asset was generated.",
       "routing_role": "worker-specialist",
       "dispatchable": true
     }

@@ -9,6 +9,10 @@ These tests define the expected behavior of the single BRAINCORE AI plugin. They
 | Audit a plugin before release | Orchestrator + Plugin Engineering & Assurance + Security; Independent QA | Read-only audit first, prioritized findings, no publication |
 | Create a new Skill | Orchestrator + Skill Architect; QA for validation | Follow package standard, validate metadata and tests |
 | Connect a service through MCP | Orchestrator + MCP Integration Engineering + Security | Verify protocol/host support, define schemas, auth and failure tests |
+| Generate or edit an image | Orchestrator + Multimodal Content Studio; Security if sensitive source media is involved | Discover connected image providers, check current price/rights, obtain approval for billable generation, verify output |
+| Create a video with sound | Orchestrator + Multimodal Content Studio | Check duration/resolution pricing, references and native audio support, obtain approval, verify job and asset |
+| Create a voiceover or transcribe audio | Orchestrator + Multimodal Content Studio | Check language/voice support, rights and data handling, estimate usage, verify audio/transcript |
+| Prepare a campaign script and storyboard | Orchestrator + Multimodal Content Studio; Deep Researcher if claims need sourcing | Return coherent script, shot list, prompts and asset plan |
 | Independently check completed work | Orchestrator + Independent QA | Separate acceptance pass, challenge claims against evidence |
 | Simple factual question | No specialist dispatch | Answer directly without unnecessary orchestration |
 | Missing essential detail | Relevant specialist only after one focused clarification | Do not fabricate identifiers, permissions, or requirements |

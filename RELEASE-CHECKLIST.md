@@ -12,10 +12,10 @@
 - [x] No claim of hosted backend, model/API access, persistent background execution, or deployed MCP server.
 
 ## Package validation
-- [ ] CI validation and secret scan pass on this exact commit.
-- [ ] Agent and Codex archives built separately with exactly one manifest each.
-- [ ] Both archives pass fresh-extraction verification.
-- [ ] CI records archive sizes, file counts, and SHA-256 for 0.3.13.
+- [x] CI validation and secret scan pass on source commit `966b614e3d164b4689edcb3a9d2a965adffa8e28` (run 51237776829).
+- [x] Agent and Codex archives built separately with exactly one manifest each.
+- [x] Both archives pass fresh-extraction verification.
+- [x] CI records archive sizes, file counts, and SHA-256 for 0.3.13.
 
 ## Security and privacy
 - [x] AI Security & Privacy Auditor added.

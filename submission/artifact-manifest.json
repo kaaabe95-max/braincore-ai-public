@@ -1,21 +1,44 @@
 {
   "version": "0.3.13",
-  "status": "PENDING_GITHUB_ACTIONS_BUILD",
-  "generated_at": null,
+  "generated_at": "2026-12-23T03:27:59Z",
+  "source_commit": "966b614e3d164b4689edcb3a9d2a965adffa8e28",
+  "workflow_run_id": 51237776829,
   "method": "scripts/build_plugin_package.py",
   "verification": "scripts/verify_plugin_package.py",
-  "packages": [],
-  "security_scan": "PENDING",
+  "security_scan": "PASS",
+  "scanner_regression_tests": "4/4 PASS",
+  "packages": [
+    {
+      "target": "agent",
+      "file": "braincore-ai-agent-plugin-0.3.13.zip",
+      "bytes": 178155,
+      "files": 93,
+      "manifest": "plugin.json",
+      "sha256": "6923dafc1146bb9ae1108e1a60b1d252c0794a0075faa35da032286f70fd2535",
+      "custom_validation": "PASS",
+      "fresh_extraction": "PASS"
+    },
+    {
+      "target": "codex",
+      "file": "braincore-ai-codex-plugin-0.3.13.zip",
+      "bytes": 178194,
+      "files": 93,
+      "manifest": ".codex-plugin/plugin.json",
+      "sha256": "ab453dd0f98866137d6a6d46cfa728afad0cea8646f361d52b41f10537ab08fe",
+      "custom_validation": "PASS",
+      "fresh_extraction": "PASS"
+    }
+  ],
   "official_autopilot_review": {
-    "package_review": "BLOCKED",
-    "reason": "Run official package review on a compatible Linux host."
+    "package_review": "NOT RUN for 0.3.13",
+    "reason": "Run official package review on a compatible Linux host; do not bypass POSIX directory-file-descriptor safety checks."
   },
   "directory_listing": {
-    "status": "PENDING_CI_REBUILD",
+    "status": "metadata updated; publisher identity pending",
     "warnings": [
-      "Publisher/developer identity must be confirmed."
+      "Publisher/developer identity must be confirmed against the verified directory publisher account."
     ]
   },
   "target_host_tests": "NOT RUN",
-  "note": "Prior 0.3.12 archive hashes are not evidence for 0.3.13."
+  "release_status": "PREPARATION ONLY - NOT SUBMITTED"
 }

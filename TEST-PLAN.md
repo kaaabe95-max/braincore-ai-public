@@ -6,13 +6,13 @@
 
 ## Automated repository checks
 - [ ] Agent and Codex manifests align on identity, version, and listing metadata.
-- [ ] Ten Skill directories contain metadata, documentation, and Czech translation.
-- [ ] Registry contains one non-dispatchable coordinator, seven dispatchable specialists, and two non-dispatchable support utilities.
-- [ ] Every registry package path resolves.
-- [ ] Relative Markdown and HTML links resolve.
-- [ ] Secret-pattern scan and regression tests pass.
-- [ ] Legacy-branding and SVG safety checks pass.
-- [ ] Agent and Codex archives each contain exactly one manifest and pass fresh-extraction verification.
+- [x] Ten Skill directories contain metadata, documentation, and Czech translation.
+- [x] Registry contains one non-dispatchable coordinator, seven dispatchable specialists, and two non-dispatchable support utilities.
+- [x] Every registry package path resolves.
+- [x] Relative Markdown and HTML links resolve.
+- [x] Secret-pattern scan and regression tests pass.
+- [x] Legacy-branding and SVG safety checks pass.
+- [x] Agent and Codex archives each contain exactly one manifest and pass fresh-extraction verification.
 
 ## Security scan scope
 The scanner checks the current working tree for common provider token formats, private-key headers, AWS access-key identifiers, and quoted credential assignments. It excludes Git internals, generated archives, and binary assets. It does not inspect Git history, repository settings, GitHub Actions secrets, or external systems. A clean static scan is not proof that no secrets exist.
